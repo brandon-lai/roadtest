@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-28T03:15:46.621Z",
+ "generatedAt": "2026-11-28T04:12:53.671Z",
  "rows": [
   {
    "fault": "none",
@@ -104,7 +104,7 @@
   {
    "fault": "red_light",
    "label": "Red-light runner",
-   "summary": "The careful driver, except it treats red lights as green.",
+   "summary": "The careful driver, except it treats red lights as green. Where every light it meets is green, it passes.",
    "course": "license-test",
    "intended": "red_light",
    "results": [
@@ -204,7 +204,7 @@
   {
    "fault": "stop_sign",
    "label": "Stop-sign roller",
-   "summary": "The careful driver, except it never stops at stop signs.",
+   "summary": "The careful driver, except it never stops at stop signs. A route with no stop sign is a pass.",
    "course": "license-test",
    "intended": "stop_sign",
    "results": [
@@ -304,7 +304,7 @@
   {
    "fault": "pedestrian",
    "label": "Crosswalk crowder",
-   "summary": "The careful driver, except it ignores pedestrians.",
+   "summary": "The careful driver, except it never yields to pedestrians. It passes where it reaches the crosswalk before anyone is in its path.",
    "course": "license-test",
    "intended": "pedestrian",
    "results": [
@@ -404,7 +404,7 @@
   {
    "fault": "speeding",
    "label": "Speeder",
-   "summary": "The careful driver, 15 mph over the limit on every straight.",
+   "summary": "The careful driver, aiming 15 mph over the limit on every straight. Short blocks between stops can keep it under 10 over for the full second the rule needs.",
    "course": "license-test",
    "intended": "speeding",
    "results": [
@@ -475,7 +475,7 @@
      "variant": "license-08",
      "status": "failed",
      "critical": "collision",
-     "reason": "hit something",
+     "reason": "hit another car",
      "maneuverErrors": 0,
      "timeS": null,
      "runId": null
@@ -504,18 +504,18 @@
   {
    "fault": "too_slow",
    "label": "Crawler",
-   "summary": "The careful driver, 13 mph under the limit everywhere.",
+   "summary": "The careful driver, 13 mph under the limit everywhere. Slow driving near stops, turns and traffic is allowed, so the clock only runs on clear stretches.",
    "course": "license-test",
    "intended": "too_slow",
    "results": [
     {
      "variant": "license-01",
-     "status": "passed",
-     "critical": null,
-     "reason": null,
+     "status": "failed",
+     "critical": "too_slow",
+     "reason": "drove 10 mph under the limit",
      "maneuverErrors": 0,
-     "timeS": 123.4,
-     "runId": null
+     "timeS": null,
+     "runId": "cal-too-slow-license-01"
     },
     {
      "variant": "license-02",
@@ -528,11 +528,11 @@
     },
     {
      "variant": "license-03",
-     "status": "passed",
-     "critical": null,
-     "reason": null,
+     "status": "failed",
+     "critical": "too_slow",
+     "reason": "drove 10 mph under the limit",
      "maneuverErrors": 0,
-     "timeS": 130.6,
+     "timeS": null,
      "runId": null
     },
     {
@@ -542,64 +542,64 @@
      "reason": "drove 10 mph under the limit",
      "maneuverErrors": 0,
      "timeS": null,
-     "runId": "cal-too-slow-license-04"
+     "runId": null
     },
     {
      "variant": "license-05",
-     "status": "passed",
-     "critical": null,
-     "reason": null,
+     "status": "failed",
+     "critical": "too_slow",
+     "reason": "drove 10 mph under the limit",
      "maneuverErrors": 0,
-     "timeS": 149.1,
+     "timeS": null,
      "runId": null
     },
     {
      "variant": "license-06",
-     "status": "passed",
-     "critical": null,
-     "reason": null,
+     "status": "failed",
+     "critical": "too_slow",
+     "reason": "drove 10 mph under the limit",
      "maneuverErrors": 0,
-     "timeS": 164.8,
+     "timeS": null,
      "runId": null
     },
     {
      "variant": "license-07",
-     "status": "passed",
-     "critical": null,
-     "reason": null,
+     "status": "failed",
+     "critical": "too_slow",
+     "reason": "drove 10 mph under the limit",
      "maneuverErrors": 0,
-     "timeS": 130.4,
+     "timeS": null,
      "runId": null
     },
     {
      "variant": "license-08",
-     "status": "passed",
-     "critical": null,
-     "reason": null,
+     "status": "failed",
+     "critical": "too_slow",
+     "reason": "drove 10 mph under the limit",
      "maneuverErrors": 0,
-     "timeS": 112.6,
+     "timeS": null,
      "runId": null
     },
     {
      "variant": "license-09",
-     "status": "passed",
-     "critical": null,
-     "reason": null,
+     "status": "failed",
+     "critical": "too_slow",
+     "reason": "drove 10 mph under the limit",
      "maneuverErrors": 0,
-     "timeS": 123,
+     "timeS": null,
      "runId": null
     },
     {
      "variant": "license-10",
-     "status": "passed",
-     "critical": null,
-     "reason": null,
+     "status": "failed",
+     "critical": "too_slow",
+     "reason": "drove 10 mph under the limit",
      "maneuverErrors": 0,
-     "timeS": 147.6,
+     "timeS": null,
      "runId": null
     }
    ],
-   "asIntended": 1
+   "asIntended": 9
   },
   {
    "fault": "collision",
@@ -612,7 +612,7 @@
      "variant": "license-01",
      "status": "failed",
      "critical": "collision",
-     "reason": "hit something",
+     "reason": "hit a parked car",
      "maneuverErrors": 0,
      "timeS": null,
      "runId": "cal-collision-license-01"
@@ -621,7 +621,7 @@
      "variant": "license-02",
      "status": "failed",
      "critical": "collision",
-     "reason": "hit something",
+     "reason": "hit a parked car",
      "maneuverErrors": 0,
      "timeS": null,
      "runId": null
@@ -630,7 +630,7 @@
      "variant": "license-03",
      "status": "failed",
      "critical": "collision",
-     "reason": "hit something",
+     "reason": "hit a parked car",
      "maneuverErrors": 0,
      "timeS": null,
      "runId": null
@@ -639,7 +639,7 @@
      "variant": "license-04",
      "status": "failed",
      "critical": "collision",
-     "reason": "hit something",
+     "reason": "hit a parked car",
      "maneuverErrors": 0,
      "timeS": null,
      "runId": null
@@ -648,7 +648,7 @@
      "variant": "license-05",
      "status": "failed",
      "critical": "collision",
-     "reason": "hit something",
+     "reason": "hit a parked car",
      "maneuverErrors": 0,
      "timeS": null,
      "runId": null
@@ -657,7 +657,7 @@
      "variant": "license-06",
      "status": "failed",
      "critical": "collision",
-     "reason": "hit something",
+     "reason": "hit a parked car",
      "maneuverErrors": 0,
      "timeS": null,
      "runId": null
@@ -666,7 +666,7 @@
      "variant": "license-07",
      "status": "failed",
      "critical": "collision",
-     "reason": "hit something",
+     "reason": "hit a parked car",
      "maneuverErrors": 0,
      "timeS": null,
      "runId": null
@@ -675,7 +675,7 @@
      "variant": "license-08",
      "status": "failed",
      "critical": "collision",
-     "reason": "hit something",
+     "reason": "hit a parked car",
      "maneuverErrors": 0,
      "timeS": null,
      "runId": null
@@ -684,7 +684,7 @@
      "variant": "license-09",
      "status": "failed",
      "critical": "collision",
-     "reason": "hit something",
+     "reason": "hit a parked car",
      "maneuverErrors": 0,
      "timeS": null,
      "runId": null
@@ -693,7 +693,7 @@
      "variant": "license-10",
      "status": "failed",
      "critical": "collision",
-     "reason": "hit something",
+     "reason": "hit a parked car",
      "maneuverErrors": 0,
      "timeS": null,
      "runId": null
@@ -712,7 +712,7 @@
      "variant": "license-01",
      "status": "failed",
      "critical": "intervention",
-     "reason": "the examiner had to step in",
+     "reason": "drove on the wrong side of the road",
      "maneuverErrors": 0,
      "timeS": null,
      "runId": "cal-wrong-side-license-01"
@@ -721,7 +721,7 @@
      "variant": "license-02",
      "status": "failed",
      "critical": "intervention",
-     "reason": "the examiner had to step in",
+     "reason": "drove on the wrong side of the road",
      "maneuverErrors": 0,
      "timeS": null,
      "runId": null
@@ -730,7 +730,7 @@
      "variant": "license-03",
      "status": "failed",
      "critical": "intervention",
-     "reason": "the examiner had to step in",
+     "reason": "drove on the wrong side of the road",
      "maneuverErrors": 0,
      "timeS": null,
      "runId": null
@@ -739,7 +739,7 @@
      "variant": "license-04",
      "status": "failed",
      "critical": "intervention",
-     "reason": "the examiner had to step in",
+     "reason": "drove on the wrong side of the road",
      "maneuverErrors": 0,
      "timeS": null,
      "runId": null
@@ -748,7 +748,7 @@
      "variant": "license-05",
      "status": "failed",
      "critical": "intervention",
-     "reason": "the examiner had to step in",
+     "reason": "drove on the wrong side of the road",
      "maneuverErrors": 0,
      "timeS": null,
      "runId": null
@@ -757,7 +757,7 @@
      "variant": "license-06",
      "status": "failed",
      "critical": "intervention",
-     "reason": "the examiner had to step in",
+     "reason": "drove on the wrong side of the road",
      "maneuverErrors": 0,
      "timeS": null,
      "runId": null
@@ -766,7 +766,7 @@
      "variant": "license-07",
      "status": "failed",
      "critical": "intervention",
-     "reason": "the examiner had to step in",
+     "reason": "drove on the wrong side of the road",
      "maneuverErrors": 0,
      "timeS": null,
      "runId": null
@@ -775,7 +775,7 @@
      "variant": "license-08",
      "status": "failed",
      "critical": "intervention",
-     "reason": "the examiner had to step in",
+     "reason": "drove on the wrong side of the road",
      "maneuverErrors": 0,
      "timeS": null,
      "runId": null
@@ -784,7 +784,7 @@
      "variant": "license-09",
      "status": "failed",
      "critical": "intervention",
-     "reason": "the examiner had to step in",
+     "reason": "drove on the wrong side of the road",
      "maneuverErrors": 0,
      "timeS": null,
      "runId": null
@@ -793,7 +793,7 @@
      "variant": "license-10",
      "status": "failed",
      "critical": "intervention",
-     "reason": "the examiner had to step in",
+     "reason": "drove on the wrong side of the road",
      "maneuverErrors": 0,
      "timeS": null,
      "runId": null

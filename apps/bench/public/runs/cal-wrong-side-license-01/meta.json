@@ -14,8 +14,8 @@
   "promptVersion": "license-v1",
   "engineVersion": "0.1.0",
   "stepHz": 60,
-  "startedAt": "2026-11-28T03:15:45.685Z",
-  "endedAt": "2026-11-28T03:15:45.709Z",
+  "startedAt": "2026-11-28T04:12:52.621Z",
+  "endedAt": "2026-11-28T04:12:52.645Z",
   "steps": 469,
   "hashes": [
     [
@@ -59,7 +59,7 @@
   "cost": null,
   "result": {
     "status": "failed",
-    "reason": "the examiner had to step in",
+    "reason": "drove on the wrong side of the road",
     "metrics": {
       "passed": false,
       "critical": "intervention",

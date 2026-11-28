@@ -40,7 +40,7 @@
    "kind": "critical",
    "title": "Too slow without reason",
    "cardText": "drove 10 mph under the limit",
-   "definition": "More than 10 mph under the limit for a total of 15 s where it was safe to drive at the limit. The clock pauses within 60 m of a stop, signal or turn on the route, within 45 m after an intersection, while pulling away, changing lanes, pulling over or backing, with traffic within 40 m ahead, or with a pedestrian about to cross ahead. It resets whenever the car reaches the speed."
+   "definition": "More than 10 mph under the limit for a total of 15 s where it was safe to drive at the limit. The clock pauses within 30 m of a stop, signal or turn on the route, within 20 m after an intersection, while pulling away, changing lanes, pulling over or backing, with traffic within 40 m ahead, or with a pedestrian about to cross ahead. It resets whenever the car reaches the speed."
   },
   {
    "id": "intervention",

@@ -14,8 +14,8 @@
   "promptVersion": "license-v1",
   "engineVersion": "0.1.0",
   "stepHz": 60,
-  "startedAt": "2026-11-28T03:15:45.587Z",
-  "endedAt": "2026-11-28T03:15:45.595Z",
+  "startedAt": "2026-11-28T04:12:52.519Z",
+  "endedAt": "2026-11-28T04:12:52.528Z",
   "steps": 175,
   "hashes": [
     [
@@ -39,7 +39,7 @@
   "cost": null,
   "result": {
     "status": "failed",
-    "reason": "hit something",
+    "reason": "hit a parked car",
     "metrics": {
       "passed": false,
       "critical": "collision",
