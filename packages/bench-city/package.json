@@ -1,0 +1,24 @@
+{
+  "name": "@roadtest/bench-city",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./scene": "./src/scene/index.ts",
+    "./scene/frames": "./src/scene/frames.ts",
+    "./card": "./src/card/index.ts"
+  },
+  "dependencies": {
+    "@roadtest/config": "workspace:*",
+    "@roadtest/harness": "workspace:*",
+    "@roadtest/render": "workspace:*",
+    "@roadtest/runlog": "workspace:*",
+    "@roadtest/sim": "workspace:*",
+    "@roadtest/vehicles": "workspace:*",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.187.0"
+  }
+}

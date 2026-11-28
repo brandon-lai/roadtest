@@ -1,0 +1,248 @@
+{
+  "$comment": "License test routes. Each variant starts parked at a curb, follows `moves` (one per intersection, in order), then pulls over at `pullOverAt` (a coordinate on the final street) and backs up. Lane changes are inserted wherever a turn needs a different lane. `pedestrian` names the move whose entry or exit crosswalk has a pedestrian step out; `oncoming` sends a car toward the test car at that move. Seeds drive traffic, signal phase and pedestrians.",
+  "course": "license-test",
+  "variants": [
+    {
+      "id": "license-01",
+      "seed": 1101,
+      "start": {
+        "street": "birch",
+        "dir": "E",
+        "at": 30
+      },
+      "moves": [
+        "right",
+        "left",
+        "right",
+        "right",
+        "straight"
+      ],
+      "pullOverAt": 48,
+      "pedestrian": {
+        "move": 0,
+        "crosswalk": "exit"
+      },
+      "oncoming": {
+        "move": 1
+      }
+    },
+    {
+      "id": "license-02",
+      "seed": 1102,
+      "start": {
+        "street": "cedar",
+        "dir": "E",
+        "at": 128
+      },
+      "moves": [
+        "right",
+        "straight",
+        "left",
+        "left",
+        "left"
+      ],
+      "pullOverAt": 252,
+      "pedestrian": {
+        "move": 1,
+        "crosswalk": "entry"
+      },
+      "oncoming": {
+        "move": 2
+      }
+    },
+    {
+      "id": "license-03",
+      "seed": 1103,
+      "start": {
+        "street": "first",
+        "dir": "N",
+        "at": 32
+      },
+      "moves": [
+        "right",
+        "straight",
+        "left",
+        "straight",
+        "left",
+        "straight"
+      ],
+      "pullOverAt": 52,
+      "pedestrian": {
+        "move": 4,
+        "crosswalk": "exit"
+      },
+      "oncoming": {
+        "move": 2
+      }
+    },
+    {
+      "id": "license-04",
+      "seed": 1104,
+      "start": {
+        "street": "fourth",
+        "dir": "S",
+        "at": 268
+      },
+      "moves": [
+        "straight",
+        "right",
+        "straight",
+        "left",
+        "left",
+        "straight"
+      ],
+      "pullOverAt": 254,
+      "pedestrian": {
+        "move": 4,
+        "crosswalk": "entry"
+      },
+      "oncoming": {
+        "move": 3
+      }
+    },
+    {
+      "id": "license-05",
+      "seed": 1105,
+      "start": {
+        "street": "birch",
+        "dir": "W",
+        "at": 268
+      },
+      "moves": [
+        "left",
+        "right",
+        "straight",
+        "left",
+        "left"
+      ],
+      "pullOverAt": 62,
+      "pedestrian": {
+        "move": 3,
+        "crosswalk": "exit"
+      },
+      "oncoming": {
+        "move": 0
+      }
+    },
+    {
+      "id": "license-06",
+      "seed": 1106,
+      "start": {
+        "street": "second",
+        "dir": "S",
+        "at": 272
+      },
+      "moves": [
+        "left",
+        "right",
+        "left",
+        "right",
+        "right"
+      ],
+      "pullOverAt": 250,
+      "pedestrian": {
+        "move": 0,
+        "crosswalk": "entry"
+      },
+      "oncoming": {
+        "move": 2
+      }
+    },
+    {
+      "id": "license-07",
+      "seed": 1107,
+      "start": {
+        "street": "cedar",
+        "dir": "W",
+        "at": 262
+      },
+      "moves": [
+        "left",
+        "straight",
+        "straight",
+        "right",
+        "right"
+      ],
+      "pullOverAt": 56,
+      "pedestrian": {
+        "move": 3,
+        "crosswalk": "exit"
+      },
+      "oncoming": {
+        "move": 0
+      }
+    },
+    {
+      "id": "license-08",
+      "seed": 1108,
+      "start": {
+        "street": "elm",
+        "dir": "E",
+        "at": 228
+      },
+      "moves": [
+        "left",
+        "left",
+        "right",
+        "straight",
+        "right"
+      ],
+      "pullOverAt": 256,
+      "pedestrian": {
+        "move": 2,
+        "crosswalk": "exit"
+      },
+      "oncoming": {
+        "move": 1
+      }
+    },
+    {
+      "id": "license-09",
+      "seed": 1109,
+      "start": {
+        "street": "first",
+        "dir": "S",
+        "at": 172
+      },
+      "moves": [
+        "left",
+        "straight",
+        "right",
+        "right",
+        "straight"
+      ],
+      "pullOverAt": 54,
+      "pedestrian": {
+        "move": 3,
+        "crosswalk": "entry"
+      },
+      "oncoming": {
+        "move": 0
+      }
+    },
+    {
+      "id": "license-10",
+      "seed": 1110,
+      "start": {
+        "street": "birch",
+        "dir": "E",
+        "at": 228
+      },
+      "moves": [
+        "right",
+        "right",
+        "straight",
+        "left",
+        "right"
+      ],
+      "pullOverAt": 52,
+      "pedestrian": {
+        "move": 4,
+        "crosswalk": "exit"
+      },
+      "oncoming": {
+        "move": 3
+      }
+    }
+  ]
+}

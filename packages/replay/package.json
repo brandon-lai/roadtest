@@ -1,0 +1,13 @@
+{
+  "name": "@roadtest/replay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@roadtest/bench-city": "workspace:*",
+    "@roadtest/runlog": "workspace:*"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$comment": "The models the benchmark runs. `model` is the id sent to the provider; pin it to a dated snapshot before a published batch (the run log also records the snapshot the provider reports serving). `verified: false` means the id has not yet been confirmed against the provider's model list; the runner warns and records what the provider returns. Pricing is USD per million tokens from the provider's list price; null until filled in, and cost shows as not priced. `enabled: false` rows are slots: the adapter exists, the model has not been chosen.",
+  "models": [
+    { "id": "gpt-6-astra", "provider": "openai", "model": "gpt-6-astra", "label": "GPT-6 Astra", "reasoning": "provider-default", "verified": false, "enabled": true, "pricing": { "inputPerMTok": null, "outputPerMTok": null, "cachedInputPerMTok": null } },
+    { "id": "claude-fable-5-1", "provider": "anthropic", "model": "claude-fable-5-1", "label": "Claude Fable 5.1", "reasoning": "provider-default", "verified": false, "enabled": true, "pricing": { "inputPerMTok": null, "outputPerMTok": null, "cachedInputPerMTok": null } },
+    { "id": "gpt-5-6-sol", "provider": "openai", "model": "gpt-5.6-sol", "label": "GPT-5.6 Sol", "reasoning": "provider-default", "verified": false, "enabled": true, "pricing": { "inputPerMTok": null, "outputPerMTok": null, "cachedInputPerMTok": null } },
+    { "id": "grok-4-6", "provider": "xai", "model": "grok-4.6", "label": "Grok 4.6", "reasoning": "provider-default", "verified": false, "enabled": true, "pricing": { "inputPerMTok": null, "outputPerMTok": null, "cachedInputPerMTok": null } },
+    { "id": "gemini", "provider": "google", "model": "", "label": "Gemini", "reasoning": "provider-default", "verified": false, "enabled": false, "pricing": { "inputPerMTok": null, "outputPerMTok": null, "cachedInputPerMTok": null } },
+    { "id": "open-weight", "provider": "openrouter", "model": "", "label": "Open-weight model", "reasoning": "provider-default", "verified": false, "enabled": false, "pricing": { "inputPerMTok": null, "outputPerMTok": null, "cachedInputPerMTok": null } }
+  ]
+}

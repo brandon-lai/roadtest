@@ -1,0 +1,21 @@
+{
+  "$comment": "Benchmark-level settings for the tools models drive with and for scoring. Placeholder values. licensedMinPasses: paused license-test passes out of attemptsPerMode for a model's card to read PASSED.",
+  "promptVersion": {
+    "license-test": "license-v1",
+    "cone-course": "cone-v1"
+  },
+  "speedCeilingMph": {
+    "license-test": 45,
+    "cone-course": 8
+  },
+  "durationRangeS": [
+    0.1,
+    15
+  ],
+  "stopNowMaxS": 4,
+  "realtimeMaxCatchUpSteps": 30,
+  "pausedNote": "The sandbox is paused while you think. Time moves only while a set_motion or stop_now command runs: the command runs until it expires, or until the examiner speaks, and then the world pauses again and you get the result. observe and set_signal take no time.",
+  "realtimeNote": "The world keeps moving while you think. A command runs from the moment it is accepted until it expires (then the car brakes) or until you replace it, so plan for your own response time. Tool results are stamped with the time they were taken.",
+  "attemptsPerMode": 10,
+  "licensedMinPasses": 6
+}

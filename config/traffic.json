@@ -1,0 +1,57 @@
+{
+  "$comment": "Scripted traffic and pedestrians. Intelligent Driver Model parameters are SI. Placeholder values; tune here.",
+  "idm": {
+    "accel": 1.4,
+    "comfortDecel": 2.0,
+    "minGap": 2.2,
+    "headway": 1.4,
+    "delta": 4,
+    "maxDecel": 8.0
+  },
+  "turnSpeedMph": {
+    "right": 13,
+    "left": 16
+  },
+  "desiredSpeedFactor": [
+    0.88,
+    1.0
+  ],
+  "movementWeights": {
+    "straight": 0.55,
+    "right": 0.25,
+    "left": 0.2
+  },
+  "lookahead": 60,
+  "lateralMargin": 0.35,
+  "stopSignWait": 1.0,
+  "minorGapSeconds": 5.0,
+  "yellowStopDecel": 3.0,
+  "spawnClearance": 45,
+  "spacing": 22,
+  "pedestrianSpeed": [
+    1.1,
+    1.45
+  ],
+  "pedestrianRadius": 0.3,
+  "parkedCarChance": 0.35,
+  "carColors": [
+    "carRed",
+    "carBlue",
+    "carSilver",
+    "carWhite",
+    "carGreen",
+    "carBlack",
+    "carYellow",
+    "carTeal"
+  ],
+  "pedestrianColors": [
+    "shirtRed",
+    "shirtBlue",
+    "shirtYellow",
+    "shirtGreen",
+    "shirtPurple",
+    "shirtOrange"
+  ],
+  "cars": 10,
+  "pedestrians": 14
+}

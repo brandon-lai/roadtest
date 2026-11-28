@@ -1,0 +1,31 @@
+{
+  "$comment": "Model-provider harness limits; tune here, never in code. Times in ms, money in USD. requestTimeoutMs: per-request timeout (retried). maxRetries: retries after the first attempt for network errors, timeouts and HTTP 408/409/429/5xx. backoffBaseMs/backoffMaxMs: exponential backoff (base * 2^n, capped) with up to 25% jitter. retryAfterMaxMs: a server Retry-After / retry-after-ms up to this long is honoured exactly; longer values fall back to backoff. keepImages: newest image parts kept in each request; older ones become a text placeholder. imagePruneStep: 1 drops one old frame per new frame (exact rolling window); N > 1 lets the window grow to keepImages + N - 1 and then cuts it back, so history stays unchanged for N - 1 requests (better prompt caching, and reasoning survives the Anthropic/OpenAI prefix checks). maxTurns: model requests per attempt. maxTokensPerRun: cumulative input (cached included) + output tokens per attempt. maxOutputTokensPerTurn: max output tokens per request; on most providers it includes reasoning. nudgesBeforeRefusal: consecutive no-tool-call replies answered with nudgeText before the attempt counts as a refusal. perProviderConcurrency: concurrent attempts per provider in ProviderQueue. spendCapUsd: per-provider spend cap checked before every request; null = no cap. Placeholder values. imagePruneStep is 6 so history stays byte-identical for five requests at a time: preserved reasoning and prompt caches survive, at the cost of up to eight frames in context.",
+  "requestTimeoutMs": 600000,
+  "maxRetries": 6,
+  "backoffBaseMs": 1000,
+  "backoffMaxMs": 32000,
+  "retryAfterMaxMs": 120000,
+  "keepImages": 3,
+  "imagePruneStep": 6,
+  "maxTurns": 400,
+  "maxTokensPerRun": 6000000,
+  "maxOutputTokensPerTurn": 4096,
+  "nudgesBeforeRefusal": 2,
+  "nudgeText": "Continue. Use the tools to keep driving.",
+  "perProviderConcurrency": {
+    "anthropic": 2,
+    "openai": 2,
+    "google": 2,
+    "xai": 2,
+    "openrouter": 4,
+    "mock": 8
+  },
+  "spendCapUsd": {
+    "anthropic": 25,
+    "openai": 25,
+    "google": 25,
+    "xai": 25,
+    "openrouter": 25,
+    "mock": null
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$comment": "The test town. Streets are straight lines; intersections are wherever an x-street meets a y-street. Lengths in metres. Placeholder values; routes and controls can be added here without code changes.",
+  "id": "midtown",
+  "name": "Midtown",
+  "seed": 4417,
+  "sections": {
+    "residential": { "lanes": 1, "laneWidth": 3.6, "shoulder": 2.4, "sidewalk": 3.2, "speedLimitMph": 25, "district": "residential" },
+    "business": { "lanes": 2, "laneWidth": 3.4, "shoulder": 0, "sidewalk": 4.2, "speedLimitMph": 35, "district": "business" }
+  },
+  "streets": [
+    { "id": "elm", "name": "Elm St", "axis": "x", "at": 0, "from": 0, "to": 300, "section": "residential" },
+    { "id": "main", "name": "Main St", "axis": "x", "at": 100, "from": 0, "to": 300, "section": "business" },
+    { "id": "birch", "name": "Birch St", "axis": "x", "at": 200, "from": 0, "to": 300, "section": "residential" },
+    { "id": "cedar", "name": "Cedar St", "axis": "x", "at": 300, "from": 0, "to": 300, "section": "residential" },
+    { "id": "first", "name": "1st Ave", "axis": "y", "at": 0, "from": 0, "to": 300, "section": "residential" },
+    { "id": "second", "name": "2nd Ave", "axis": "y", "at": 100, "from": 0, "to": 300, "section": "residential" },
+    { "id": "oak", "name": "Oak Ave", "axis": "y", "at": 200, "from": 0, "to": 300, "section": "business" },
+    { "id": "fourth", "name": "4th Ave", "axis": "y", "at": 300, "from": 0, "to": 300, "section": "residential" }
+  ],
+  "controls": {
+    "main-second": { "type": "signal", "offset": 0 },
+    "main-oak": { "type": "signal", "offset": 13 },
+    "birch-oak": { "type": "signal", "offset": 27 },
+    "birch-second": { "type": "all-way-stop" }
+  },
+  "$controlsDefault": "Unlisted 4-way crossings are all-way stops; at a T-junction the stem stops and the through street does not; corners are plain bends.",
+  "geometry": {
+    "cornerRadius": 7,
+    "crosswalkWidth": 3,
+    "stopLineSetback": 4,
+    "departSetback": 7,
+    "shoulderClearance": 12,
+    "rightTurnRadius": 9,
+    "leftTurnRadius": 12,
+    "pathSpacing": 0.6
+  },
+  "signalTiming": { "green": 19, "yellow": 4, "allRed": 2 }
+}

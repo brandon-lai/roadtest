@@ -1,0 +1,13 @@
+{
+  "name": "@roadtest/sim",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@dimforge/rapier2d-deterministic-compat": "0.21.0",
+    "@roadtest/config": "workspace:*"
+  }
+}

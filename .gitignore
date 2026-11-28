@@ -1,0 +1,13 @@
+node_modules
+dist
+.vite
+.env
+.env.*
+!.env.example
+.vercel
+coverage
+*.log
+.DS_Store
+# Local run output; published runs live in apps/bench/public/runs
+/runs
+/clips

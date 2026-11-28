@@ -1,0 +1,35 @@
+{
+  "$comment": "Practice course 1: a replica of DrivingBench's parking-lot cone course. A 127 m centreline (a straight, a left turn, the main aisle, two right turns, the final aisle) into a 7 x 5 m finish zone. Progress is the furthest point along the centreline reached while the car's centre is within bandM of it, the same band DrivingBench used. Variant seeds jitter the start pose slightly so the 10 attempts are 10 situations.",
+  "id": "cone-course",
+  "seed": 2001,
+  "start": { "x": 0, "y": 0, "heading": 0 },
+  "startJitter": { "lateral": 0.35, "headingDeg": 3 },
+  "pieces": [
+    { "straight": 20 },
+    { "arc": 7, "deg": 90 },
+    { "straight": 35 },
+    { "arc": -7, "deg": 90 },
+    { "straight": 15 },
+    { "arc": -7, "deg": 90 },
+    { "straight": 24 }
+  ],
+  "bandM": 4,
+  "coneOffsetM": 2.6,
+  "coneSpacingM": 3,
+  "coneSpacingTurnM": 2,
+  "finishZone": { "length": 7, "width": 5 },
+  "speedLimitMph": 8,
+  "timeLimitS": 600,
+  "stillToFinishS": 0.5,
+  "lot": { "x0": -14, "y0": -8, "x1": 72, "y1": 62 },
+  "islands": [
+    { "x0": 32, "y0": 8, "x1": 51, "y1": 44, "r": 2.5 },
+    { "x0": 12, "y0": 46, "x1": 22, "y1": 57, "r": 2.5 }
+  ],
+  "stallRows": [
+    { "x": 19.5, "y0": 9, "y1": 41, "facing": "E", "seedSkip": 0.35 },
+    { "x": 64.5, "y0": 10, "y1": 44, "facing": "W", "seedSkip": 0.35 },
+    { "y": 56.5, "x0": 28, "x1": 58, "facing": "S", "seedSkip": 0.4 }
+  ],
+  "variants": [2101, 2102, 2103, 2104, 2105, 2106, 2107, 2108, 2109, 2110]
+}

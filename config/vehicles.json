@@ -1,0 +1,61 @@
+{
+  "$comment": "Vehicle physics and geometry. Lengths in metres, speeds in m/s unless the key says mph, rates per second. Placeholder values; tune here, never in code.",
+  "testCar": {
+    "name": "Road Test sedan",
+    "length": 4.6,
+    "width": 1.8,
+    "height": 1.45,
+    "wheelbase": 2.7,
+    "rearOverhang": 0.9,
+    "maxSteerDeg": 32,
+    "steerRatePctPerS": 120,
+    "steerRateAtRestPctPerS": 60,
+    "maxAccel": 2.6,
+    "maxBrake": 4.0,
+    "emergencyBrake": 7.5,
+    "speedGain": 1.6,
+    "minApproachRate": 1.0,
+    "coastDecel": 0.45,
+    "maxSpeedMph": 70,
+    "maxReverseMph": 6,
+    "driverEye": {
+      "forward": 1.45,
+      "left": 0.37,
+      "up": 1.24
+    },
+    "mirror": {
+      "forward": 1.75,
+      "up": 1.31
+    }
+  },
+  "trafficCars": [
+    {
+      "kind": "sedan",
+      "length": 4.5,
+      "width": 1.8,
+      "height": 1.45,
+      "weight": 4
+    },
+    {
+      "kind": "hatch",
+      "length": 4.0,
+      "width": 1.75,
+      "height": 1.5,
+      "weight": 3
+    },
+    {
+      "kind": "suv",
+      "length": 4.7,
+      "width": 1.9,
+      "height": 1.75,
+      "weight": 3
+    },
+    {
+      "kind": "van",
+      "length": 5.1,
+      "width": 1.95,
+      "height": 2.0,
+      "weight": 1
+    }
+  ]
+}

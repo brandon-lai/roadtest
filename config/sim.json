@@ -1,0 +1,5 @@
+{
+  "$comment": "Engine-wide simulation constants. The sim advances only in fixed steps of 1/stepHz seconds; a state hash is recorded every hashEvery steps.",
+  "stepHz": 60,
+  "hashEvery": 60
+}
