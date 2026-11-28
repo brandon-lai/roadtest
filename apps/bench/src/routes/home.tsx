@@ -217,6 +217,8 @@ function Tally({ row }: { row: CalibrationRow }) {
   return (
     <span className="tabular-nums">
       Failed for it on {hit} of {n}
+      {/* The two lines are separate sentences, so "7 of 10" and "3 never met it" never read as "103". */}
+      <span className="sr-only">. </span>
       <span className="block text-ink-muted">{[never ? `${never} never met it` : '', other ? `${other} other error${other === 1 ? '' : 's'}` : ''].filter(Boolean).join(', ') || 'Met it on every route'}</span>
     </span>
   );
