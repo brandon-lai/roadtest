@@ -1,8 +1,9 @@
 import type { CalibrationRow, CrashEntry, ModelRow } from '@roadtest/bench-city';
 import { cn } from 'cn';
-import { ChevronLeft, ChevronRight, Play } from 'lucide-react';
-import { Suspense, use, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { Suspense, use, useRef } from 'react';
 import { Link } from 'react-router';
+import { ClipTile } from '@/components/clip-tile';
 import { LicenseCardImage } from '@/components/license-card';
 import { Loading, Page, Section } from '@/components/section';
 import { TickBox, TickLegend, type TickState } from '@/components/tick-box';
@@ -127,7 +128,7 @@ function LeaderboardSection() {
       title="Leaderboard"
       lede={<>License passes out of {lb.attemptsPerMode} attempts per mode. An attempt passes with no critical errors and at most 15 maneuver errors, as on California’s score sheet. Each figure links to the runs behind it.</>}
     >
-      <div className="overflow-hidden rounded-md border border-rule bg-raised">
+      <div className="hidden overflow-hidden rounded-md border border-rule bg-raised md:block">
         <Table className="min-w-[62rem] text-[0.9375rem]">
           <TableHeader>
             <TableRow className="border-rule hover:bg-transparent">
@@ -155,8 +156,38 @@ function LeaderboardSection() {
           </TableBody>
         </Table>
       </div>
+      <ul className="divide-y divide-rule border-y border-rule md:hidden">
+        {rows.map((m) => (
+          <li key={m.id} className="py-4">
+            <p className="font-extrabold">{m.label}</p>
+            <p className="text-sm text-ink-muted">{m.snapshot ?? 'Snapshot recorded at first run'}</p>
+            {m.status === 'awaiting' ? (
+              <p className="mt-2.5 text-sm text-ink-muted">
+                <span className="mr-2 inline-block rounded-sm border border-dashed border-rule-strong px-2 py-0.5 text-ink">Awaiting first run</span>
+                {lb.attemptsPerMode} attempts per mode on each course once the batch runs.
+              </p>
+            ) : (
+              <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
+                {[
+                  ['Paused', rate(m.license.paused)],
+                  ['Real time', rate(m.license.realtime)],
+                  ['Avg. errors', String(m.license.paused?.avgErrors ?? '—')],
+                  ['Cone course', m.cone.paused ? `${percent(m.cone.paused.meanProgress)} progress` : 'Not run'],
+                  ['Think time', seconds(m.thinkS)],
+                  ['Cost', usd(m.costUsd)],
+                ].map(([k, v]) => (
+                  <div key={k}>
+                    <dt className="text-ink-muted">{k}</dt>
+                    <dd className="tabular-nums">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </li>
+        ))}
+      </ul>
       <p className="measure mt-4 text-sm text-ink-muted">
-        {slots.length ? `${slots.map((s) => (s.provider === 'openrouter' ? 'an open-weight model through OpenRouter' : s.label)).join(' and ').replace(/^./, (c) => c.toUpperCase())} join once their snapshots are pinned. ` : ''}
+        {slots.length ? `${slots.map((s) => (s.provider === 'openrouter' ? 'an open-weight model through OpenRouter' : s.label)).join(' and ').replace(/^./, (c) => c.toUpperCase())} join once their models are chosen. ` : ''}
         Latency gap is the paused pass rate minus the real-time pass rate. Think time is the median from a frame to the next command. Cost is tokens at the provider’s list price, and a refusal counts as a failed attempt. No attempt has been rerun.
       </p>
     </Section>
@@ -171,6 +202,24 @@ function tick(row: CalibrationRow, r: CalibrationRow['results'][number]): TickSt
 function boxLabel(row: CalibrationRow, r: CalibrationRow['results'][number]): string {
   const what = r.status === 'passed' ? (row.intended ? 'passed, its fault never came up' : `passed${r.maneuverErrors ? `, ${plural(r.maneuverErrors, 'maneuver error')}` : ', no marks'}`) : `failed: ${r.reason ?? r.critical}`;
   return `${routeName(r.variant)}: ${what}${r.runId ? '. Watch the replay' : ''}`;
+}
+
+/** What the boxes add up to, in words: a dash is a pass where the fault never came up, not a miss. */
+function Tally({ row }: { row: CalibrationRow }) {
+  const n = row.results.length;
+  if (!row.intended) {
+    const clean = row.results.filter((r) => r.status === 'passed' && r.maneuverErrors === 0).length;
+    return <span className="tabular-nums">{clean} of {n} passed clean</span>;
+  }
+  const hit = row.results.filter((r) => r.status !== 'passed' && r.critical === row.intended).length;
+  const never = row.results.filter((r) => r.status === 'passed').length;
+  const other = n - hit - never;
+  return (
+    <span className="tabular-nums">
+      Failed for it on {hit} of {n}
+      <span className="block text-ink-muted">{[never ? `${never} never met it` : '', other ? `${other} other error${other === 1 ? '' : 's'}` : ''].filter(Boolean).join(', ') || 'Met it on every route'}</span>
+    </span>
+  );
 }
 
 function Boxes({ row }: { row: CalibrationRow }) {
@@ -210,7 +259,7 @@ function CalibrationSection() {
               <TableHead className="h-12 px-4 font-normal text-ink-muted">Driver</TableHead>
               <TableHead className="font-normal text-ink-muted">Built to</TableHead>
               <TableHead className="font-normal text-ink-muted">Routes 1 to 10</TableHead>
-              <TableHead className="pr-4 text-right font-normal text-ink-muted">Behaved as built</TableHead>
+              <TableHead className="pr-4 font-normal text-ink-muted">Tally</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -224,8 +273,8 @@ function CalibrationSection() {
                 <TableCell>
                   <Boxes row={row} />
                 </TableCell>
-                <TableCell className="figures pr-4 text-right">
-                  {row.asIntended} of {row.results.length}
+                <TableCell className="pr-4 whitespace-normal">
+                  <Tally row={row} />
                 </TableCell>
               </TableRow>
             ))}
@@ -237,9 +286,10 @@ function CalibrationSection() {
           <li key={row.fault} className="py-5">
             <p className="font-extrabold">{row.label}</p>
             <p className="mt-1 text-sm text-ink-muted">{row.summary}</p>
-            <p className="mt-3 text-sm">
-              {builtTo(row)}. <span className="figures">{row.asIntended} of {row.results.length}</span> behaved as built.
-            </p>
+            <p className="mt-3 text-sm">{builtTo(row)}.</p>
+            <div className="mt-1 text-sm">
+              <Tally row={row} />
+            </div>
             <div className="mt-3">
               <Boxes row={row} />
             </div>
@@ -262,7 +312,7 @@ function CrashReel() {
     const el = shelf.current;
     if (!el) return;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    el.scrollBy({ left: dir * Math.max(272, el.clientWidth * 0.8), behavior: reduce ? 'auto' : 'smooth' });
+    el.scrollBy({ left: dir * Math.max(296, el.clientWidth * 0.8), behavior: reduce ? 'auto' : 'smooth' });
   };
   return (
     <Section
@@ -292,27 +342,10 @@ function CrashReel() {
   );
 }
 
-function ClipTile({ runId, label }: { runId: string; label: string }) {
-  const [playing, setPlaying] = useState(false);
-  const clip = `/clips/${runId}.mp4`;
-  if (playing) return <video className="aspect-[9/16] w-full rounded-md border border-rule bg-interior object-cover" src={clip} poster={`/clips/${runId}.jpg`} autoPlay controls muted playsInline aria-label={label} />;
-  return (
-    <button type="button" onClick={() => setPlaying(true)} className="group relative block aspect-[9/16] w-full cursor-pointer overflow-hidden rounded-md border border-rule bg-interior" aria-label={`Play clip: ${label}`}>
-      <img src={`/clips/${runId}.jpg`} alt="" width={540} height={960} loading="lazy" decoding="async" className="size-full object-cover" />
-      <span className="absolute inset-x-0 bottom-0 flex items-center gap-2 bg-interior-shade px-3 py-2.5 text-sm font-extrabold text-interior-ink">
-        <span className="inline-flex size-8 items-center justify-center rounded-full bg-sign text-sign-ink transition-[background-color] duration-[var(--dur-hover)] group-hover:bg-sign-hover">
-          <Play className="size-4 translate-x-px fill-current" aria-hidden />
-        </span>
-        Play the clip
-      </span>
-    </button>
-  );
-}
-
 function CrashItem({ e }: { e: CrashEntry }) {
   const label = `${e.driver}, ${e.title.toLowerCase()}`;
   return (
-    <li className="flex w-[15.5rem] shrink-0 snap-start flex-col">
+    <li className="flex w-[272px] shrink-0 snap-start flex-col">
       <ClipTile runId={e.runId} label={label} />
       <p className="mt-4 font-extrabold text-pen">{e.title}</p>
       <p className="text-sm text-ink-muted">

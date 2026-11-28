@@ -10,6 +10,7 @@
  *       --rerun "<harness bug>"           rerun attempts that already exist (noted on the run)
  *   pnpm runner publish [--import]        rebuild site data and cards (--import copies runs/ model runs in)
  *   pnpm runner clips [--runs a,b]        vertical clips for published runs (needs ffmpeg)
+ *       --posters                         only redraw each clip's poster frame
  */
 import { existsSync } from 'node:fs';
 import { readdir } from 'node:fs/promises';
@@ -39,6 +40,7 @@ const { positionals, values } = parseArgs({
     variant: { type: 'string' },
     mode: { type: 'string', default: 'paused' },
     import: { type: 'boolean', default: false },
+    posters: { type: 'boolean', default: false },
   },
 });
 
@@ -104,7 +106,7 @@ async function main(): Promise<void> {
       const ids = list(values.runs) ?? (await defaultClipRuns(runsDir));
       const renderer = await Renderer.start();
       try {
-        for (const id of ids) await makeClip(renderer, `${runsDir}/${id}`, `${PUBLIC}/clips/${id}.mp4`);
+        for (const id of ids) await makeClip(renderer, `${runsDir}/${id}`, `${PUBLIC}/clips/${id}.mp4`, console.log, { posterOnly: values.posters });
       } finally {
         await renderer.close();
       }

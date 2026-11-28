@@ -188,7 +188,7 @@ export async function publish(log: (s: string) => void = console.log): Promise<v
 
   // Cards, share images and clips of runs that are no longer published go too.
   const live = new Set(runs.map((r) => r.id));
-  for (const [dir, re] of [['cards', /^(.+)\.png$/], ['og', /^(.+)\.png$/], ['clips', /^(.+)\.(mp4|jpg)$/]] as const) {
+  for (const [dir, re] of [['cards', /^(.+)\.png$/], ['og', /^(.+)\.png$/], ['clips', /^(.+)\.(mp4|jpg|png)$/]] as const) {
     if (!existsSync(`${PUBLIC}/${dir}`)) continue;
     for (const f of await readdir(`${PUBLIC}/${dir}`)) {
       const id = re.exec(f)?.[1];

@@ -8,6 +8,7 @@ import { cn } from 'cn';
 import { Pause, Play, RotateCcw, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
+import { ClipTile } from '@/components/clip-tile';
 import { LicenseCardImage } from '@/components/license-card';
 import { Page } from '@/components/section';
 import { Button, buttonVariants } from '@/components/ui/button';
@@ -129,7 +130,13 @@ function Ready({ id, replay, summary }: { id: string; replay: Replay; summary: R
           {summary?.clip ? (
             <div>
               <h2 className="text-[1.3125rem] tracking-[-0.01em]">Clip</h2>
-              <video className="mt-4 aspect-[9/16] w-full max-w-[16rem] rounded-md border border-rule bg-interior" src={summary.clip} poster={summary.clip.replace(/\.mp4$/, '.jpg')} controls muted playsInline preload="none" aria-label="Clip of this run" />
+              <p className="mt-1 text-sm text-ink-muted">Vertical, for X and YouTube Shorts.</p>
+              <div className="mt-4">
+                <ClipTile runId={id} label={`${m.driver.label}, ${routeName(m.variant).toLowerCase()}`} />
+              </div>
+              <a href={summary.clip} download className="link mt-3 inline-block text-[0.9375rem]">
+                Download the clip
+              </a>
             </div>
           ) : null}
           {id !== 'yours' ? <Downloads id={id} replay={replay} /> : null}
