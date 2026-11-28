@@ -1,0 +1,58 @@
+{
+  "runlogVersion": 1,
+  "runId": "cal-collision-license-01",
+  "product": "bench",
+  "course": "license-test",
+  "variant": "license-01",
+  "seed": 1101,
+  "mode": "paused",
+  "driver": {
+    "kind": "scripted",
+    "name": "reference-collision",
+    "label": "Bumper"
+  },
+  "promptVersion": "license-v1",
+  "engineVersion": "0.1.0",
+  "stepHz": 60,
+  "startedAt": "2026-11-28T03:15:45.587Z",
+  "endedAt": "2026-11-28T03:15:45.595Z",
+  "steps": 175,
+  "hashes": [
+    [
+      0,
+      "4e87ad7178dab69d"
+    ],
+    [
+      60,
+      "c8b2b1f2a26edc68"
+    ],
+    [
+      120,
+      "1627d4800ff22abd"
+    ],
+    [
+      175,
+      "6ace2292158183b2"
+    ]
+  ],
+  "frames": 0,
+  "cost": null,
+  "result": {
+    "status": "failed",
+    "reason": "hit something",
+    "metrics": {
+      "passed": false,
+      "critical": "collision",
+      "maneuverErrors": 0,
+      "laneChanges": 0,
+      "mirrorChecks": 0,
+      "missedDirections": 0,
+      "collisions": 1,
+      "timeS": null,
+      "simTimeS": 2.9,
+      "commands": 11,
+      "observes": 1
+    }
+  },
+  "notes": []
+}

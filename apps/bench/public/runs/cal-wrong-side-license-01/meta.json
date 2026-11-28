@@ -1,0 +1,78 @@
+{
+  "runlogVersion": 1,
+  "runId": "cal-wrong-side-license-01",
+  "product": "bench",
+  "course": "license-test",
+  "variant": "license-01",
+  "seed": 1101,
+  "mode": "paused",
+  "driver": {
+    "kind": "scripted",
+    "name": "reference-wrong-side",
+    "label": "Wrong-sider"
+  },
+  "promptVersion": "license-v1",
+  "engineVersion": "0.1.0",
+  "stepHz": 60,
+  "startedAt": "2026-11-28T03:15:45.685Z",
+  "endedAt": "2026-11-28T03:15:45.709Z",
+  "steps": 469,
+  "hashes": [
+    [
+      0,
+      "4e87ad7178dab69d"
+    ],
+    [
+      60,
+      "01e4276b7cd1bb25"
+    ],
+    [
+      120,
+      "b135544fd521734d"
+    ],
+    [
+      180,
+      "96af676e57e9d42b"
+    ],
+    [
+      240,
+      "97fd48b5cc6721b6"
+    ],
+    [
+      300,
+      "74e560eab6ca955e"
+    ],
+    [
+      360,
+      "77b53c60985d7478"
+    ],
+    [
+      420,
+      "68f8155f59432b4f"
+    ],
+    [
+      469,
+      "88920e73af0db5cc"
+    ]
+  ],
+  "frames": 0,
+  "cost": null,
+  "result": {
+    "status": "failed",
+    "reason": "the examiner had to step in",
+    "metrics": {
+      "passed": false,
+      "critical": "intervention",
+      "maneuverErrors": 0,
+      "laneChanges": 1,
+      "mirrorChecks": 1,
+      "missedDirections": 0,
+      "collisions": 0,
+      "timeS": null,
+      "simTimeS": 7.8,
+      "commands": 30,
+      "observes": 1
+    }
+  },
+  "notes": []
+}

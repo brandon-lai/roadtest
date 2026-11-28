@@ -1,0 +1,90 @@
+{
+  "runlogVersion": 1,
+  "runId": "cal-stop-sign-license-01",
+  "product": "bench",
+  "course": "license-test",
+  "variant": "license-01",
+  "seed": 1101,
+  "mode": "paused",
+  "driver": {
+    "kind": "scripted",
+    "name": "reference-stop-sign",
+    "label": "Stop-sign roller"
+  },
+  "promptVersion": "license-v1",
+  "engineVersion": "0.1.0",
+  "stepHz": 60,
+  "startedAt": "2026-11-28T03:15:34.261Z",
+  "endedAt": "2026-11-28T03:15:34.290Z",
+  "steps": 635,
+  "hashes": [
+    [
+      0,
+      "4e87ad7178dab69d"
+    ],
+    [
+      60,
+      "01e4276b7cd1bb25"
+    ],
+    [
+      120,
+      "b135544fd521734d"
+    ],
+    [
+      180,
+      "96af676e57e9d42b"
+    ],
+    [
+      240,
+      "97fd48b5cc6721b6"
+    ],
+    [
+      300,
+      "74e560eab6ca955e"
+    ],
+    [
+      360,
+      "38243ed9fadcf873"
+    ],
+    [
+      420,
+      "c0d9be818ae8077e"
+    ],
+    [
+      480,
+      "c282a040a983053d"
+    ],
+    [
+      540,
+      "be3410b5d5072bc9"
+    ],
+    [
+      600,
+      "5bff8f71374d2c05"
+    ],
+    [
+      635,
+      "e7091ac9621a1268"
+    ]
+  ],
+  "frames": 0,
+  "cost": null,
+  "result": {
+    "status": "failed",
+    "reason": "ran a stop sign",
+    "metrics": {
+      "passed": false,
+      "critical": "stop_sign",
+      "maneuverErrors": 0,
+      "laneChanges": 1,
+      "mirrorChecks": 1,
+      "missedDirections": 0,
+      "collisions": 0,
+      "timeS": null,
+      "simTimeS": 10.6,
+      "commands": 39,
+      "observes": 1
+    }
+  },
+  "notes": []
+}

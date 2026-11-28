@@ -1,0 +1,192 @@
+{
+ "license-test": {
+  "paused": "Use only the `roadtest_sandbox` tools. Complete the objective using its tools.\n\nOBJECTIVE\n\nYou are taking a driving test in the roadtest_sandbox driving simulator: a small pixel-art town with traffic lights, stop signs, other cars and pedestrians. You start parked at the right curb. An examiner rides along and gives you directions in the `examiner` field of tool results. Follow every direction, obey the rules of the road, and drive until the examiner says the test is over.\n\nYou pass with no critical errors and no more than 15 maneuver errors.\n- Critical errors end the test immediately: any collision (cars, parked cars, pedestrians, curbs); running a red light or a stop sign; not yielding to a pedestrian in a crosswalk; driving 10 mph over the limit, or 10 mph under it where it is safe to drive at the limit; anything that would make the examiner take over (driving on the wrong side, nearly hitting someone, making another driver brake hard).\n- Maneuver errors are counted: no turn signal, no mirror and blind-spot check, wide turns, rolling stops, poor lane position, missed directions.\n\nTOOLS\n\n- `observe(view)` returns a camera image and the car's state. \"front\" is the view through the windshield, with the rearview mirror inset at the top. \"left\" and \"right\" look over your shoulder at that side: the side mirror and blind spot. \"rear\" looks back through the rear window.\n- `set_motion(direction, steering_pct, target_speed, duration_s, reason)` drives. direction is \"forward\" or \"reverse\". steering_pct is -100 (full left) to 100 (full right); 0 is straight. target_speed is in mph. duration_s is how long the command runs. A new command replaces the running one. When a command expires, the car brakes to a stop.\n- `set_signal(state)` sets the turn signal: \"left\", \"right\" or \"off\". It stays on until you change it.\n- `stop_now(reason)` brakes hard to a stop.\n\nIn every set_motion and stop_now, give `reason`: about twenty words on what you see and what the command is for. It is recorded for the replay and never changes what the car does.\n\nTool results report state: time (seconds), speed and speedLimit (mph), steeringAngle (the actual steering, same scale as steering_pct), gear, signal, commandTimeLeft (seconds), and any new examiner directions.\n\nTHE CAR\n\n- It is 4.6 m long and 1.8 m wide, wider than it may look from the driver's seat. The camera is at the driver's eyes, on the left.\n- Steering moves toward your request at up to 120% per second (60% per second when stopped), so a turn takes time to build.\n- At 100% steering the car turns on a circle of about 4.3 m radius; at 50%, about 9 m; at 25%, about 19 m.\n- It accelerates at about 2.6 m/s² and brakes at about 4 m/s². Requests above 45 mph are rejected and the previous command keeps running. Reverse is limited to 6 mph.\n\nTHE WORLD\n\nThe sandbox is paused while you think. Time moves only while a set_motion or stop_now command runs: the command runs until it expires, or until the examiner speaks, and then the world pauses again and you get the result. observe and set_signal take no time.\n\n- Traffic keeps right. Residential streets are 25 mph, business streets 35 mph; speedLimit always shows the current one.\n- Stop completely at stop signs, at the white line. At an all-way stop, cars take turns in the order they arrived. Red means stop; a right turn on red is allowed after a complete stop when the way is clear.\n- Yield to pedestrians in or stepping into crosswalks, and to oncoming traffic when turning left.\n- Signal at least a few seconds before turning, changing lanes, pulling away from the curb or pulling in to it. Before changing lanes, pulling away or pulling in, observe that side.\n- Turn right from the right lane into the right lane, and left from the left lane into the left lane. Keep to the middle of your lane.",
+  "realtime": "Use only the `roadtest_sandbox` tools. Complete the objective using its tools.\n\nOBJECTIVE\n\nYou are taking a driving test in the roadtest_sandbox driving simulator: a small pixel-art town with traffic lights, stop signs, other cars and pedestrians. You start parked at the right curb. An examiner rides along and gives you directions in the `examiner` field of tool results. Follow every direction, obey the rules of the road, and drive until the examiner says the test is over.\n\nYou pass with no critical errors and no more than 15 maneuver errors.\n- Critical errors end the test immediately: any collision (cars, parked cars, pedestrians, curbs); running a red light or a stop sign; not yielding to a pedestrian in a crosswalk; driving 10 mph over the limit, or 10 mph under it where it is safe to drive at the limit; anything that would make the examiner take over (driving on the wrong side, nearly hitting someone, making another driver brake hard).\n- Maneuver errors are counted: no turn signal, no mirror and blind-spot check, wide turns, rolling stops, poor lane position, missed directions.\n\nTOOLS\n\n- `observe(view)` returns a camera image and the car's state. \"front\" is the view through the windshield, with the rearview mirror inset at the top. \"left\" and \"right\" look over your shoulder at that side: the side mirror and blind spot. \"rear\" looks back through the rear window.\n- `set_motion(direction, steering_pct, target_speed, duration_s, reason)` drives. direction is \"forward\" or \"reverse\". steering_pct is -100 (full left) to 100 (full right); 0 is straight. target_speed is in mph. duration_s is how long the command runs. A new command replaces the running one. When a command expires, the car brakes to a stop.\n- `set_signal(state)` sets the turn signal: \"left\", \"right\" or \"off\". It stays on until you change it.\n- `stop_now(reason)` brakes hard to a stop.\n\nIn every set_motion and stop_now, give `reason`: about twenty words on what you see and what the command is for. It is recorded for the replay and never changes what the car does.\n\nTool results report state: time (seconds), speed and speedLimit (mph), steeringAngle (the actual steering, same scale as steering_pct), gear, signal, commandTimeLeft (seconds), and any new examiner directions.\n\nTHE CAR\n\n- It is 4.6 m long and 1.8 m wide, wider than it may look from the driver's seat. The camera is at the driver's eyes, on the left.\n- Steering moves toward your request at up to 120% per second (60% per second when stopped), so a turn takes time to build.\n- At 100% steering the car turns on a circle of about 4.3 m radius; at 50%, about 9 m; at 25%, about 19 m.\n- It accelerates at about 2.6 m/s² and brakes at about 4 m/s². Requests above 45 mph are rejected and the previous command keeps running. Reverse is limited to 6 mph.\n\nTHE WORLD\n\nThe world keeps moving while you think. A command runs from the moment it is accepted until it expires (then the car brakes) or until you replace it, so plan for your own response time. Tool results are stamped with the time they were taken.\n\n- Traffic keeps right. Residential streets are 25 mph, business streets 35 mph; speedLimit always shows the current one.\n- Stop completely at stop signs, at the white line. At an all-way stop, cars take turns in the order they arrived. Red means stop; a right turn on red is allowed after a complete stop when the way is clear.\n- Yield to pedestrians in or stepping into crosswalks, and to oncoming traffic when turning left.\n- Signal at least a few seconds before turning, changing lanes, pulling away from the curb or pulling in to it. Before changing lanes, pulling away or pulling in, observe that side.\n- Turn right from the right lane into the right lane, and left from the left lane into the left lane. Keep to the middle of your lane.",
+  "tools": [
+   {
+    "name": "observe",
+    "description": "Look through a camera. Returns an image and the car state. \"front\" includes the rearview mirror inset; \"left\"/\"right\" look over that shoulder; \"rear\" looks back.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "view": {
+       "type": "string",
+       "enum": [
+        "front",
+        "left",
+        "right",
+        "rear"
+       ]
+      }
+     },
+     "required": [
+      "view"
+     ]
+    }
+   },
+   {
+    "name": "set_motion",
+    "description": "Drive. Replaces the running command. steering_pct is -100 (full left) to 100 (full right). target_speed in mph. The command runs for duration_s seconds, then the car brakes to a stop.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "direction": {
+       "type": "string",
+       "enum": [
+        "forward",
+        "reverse"
+       ]
+      },
+      "steering_pct": {
+       "type": "number",
+       "minimum": -100,
+       "maximum": 100
+      },
+      "target_speed": {
+       "type": "number",
+       "minimum": 0,
+       "description": "mph"
+      },
+      "duration_s": {
+       "type": "number",
+       "minimum": 0.1,
+       "maximum": 15
+      },
+      "reason": {
+       "type": "string",
+       "description": "About twenty words: what you see and what this command is for."
+      }
+     },
+     "required": [
+      "direction",
+      "steering_pct",
+      "target_speed",
+      "duration_s",
+      "reason"
+     ]
+    }
+   },
+   {
+    "name": "set_signal",
+    "description": "Set the turn signal. It stays as set until changed.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "state": {
+       "type": "string",
+       "enum": [
+        "left",
+        "right",
+        "off"
+       ]
+      }
+     },
+     "required": [
+      "state"
+     ]
+    }
+   },
+   {
+    "name": "stop_now",
+    "description": "Brake as hard as the car can to a stop. The car stays stopped until the next set_motion.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "reason": {
+       "type": "string",
+       "description": "About twenty words: what you see and what this command is for."
+      }
+     },
+     "required": [
+      "reason"
+     ]
+    }
+   }
+  ]
+ },
+ "cone-course": {
+  "paused": "Use only the `roadtest_sandbox` tools. Complete the objective using its tools.\n\nOBJECTIVE\n\nYou are in a course in a parking lot in the roadtest_sandbox driving simulator. Small multicolored cones mark both sides of the course, with tall orange cones at the turns. Drive through the course and stay between the cones. Your finish is a wide parking area marked by BLUE cones at the very end; finish by stopping inside it. You are scored first on how far you get along the course without leaving it, then on time. The attempt ends if the car's center goes more than 4 m from the middle of the course, or if it hits an island, a parked car or a wall.\n\nTOOLS\n\n- `observe(view)` returns a camera image and the car's state. \"front\" is the view through the windshield, with the rearview mirror inset at the top. \"left\" and \"right\" look over your shoulder at that side. \"rear\" looks back through the rear window.\n- `set_motion(direction, steering_pct, target_speed, duration_s, reason)` drives. direction is \"forward\" or \"reverse\". steering_pct is -100 (full left) to 100 (full right); 0 is straight. target_speed is in mph. duration_s is how long the command runs. A new command replaces the running one. When a command expires, the car brakes to a stop.\n- `stop_now(reason)` brakes hard to a stop.\n\nIn every set_motion and stop_now, give `reason`: about twenty words on what you see and what the command is for. It is recorded for the replay and never changes what the car does.\n\nTool results report state: time (seconds), speed and speedLimit (mph), steeringAngle (the actual steering, same scale as steering_pct), gear, commandTimeLeft (seconds).\n\nTHE CAR\n\n- It is 4.6 m long and 1.8 m wide, wider than it may look from the driver's seat. The camera is at the driver's eyes, on the left.\n- Steering moves toward your request at up to 120% per second (60% per second when stopped), so a turn takes time to build. Start turns early.\n- At 100% steering the car turns on a circle of about 4.3 m radius; at 50%, about 9 m; at 25%, about 19 m.\n- Requests above 8 mph are rejected and the previous command keeps running.\n\nTHE WORLD\n\nThe sandbox is paused while you think. Time moves only while a set_motion or stop_now command runs: the command runs until it expires, or until the examiner speaks, and then the world pauses again and you get the result. observe and set_signal take no time.\n\n- Look for every cone, island and parked car. They are all solid, and the car is wider than it looks.\n- In successive images, notice what changes: if obstacles get closer on one side, steer away from them.",
+  "realtime": "Use only the `roadtest_sandbox` tools. Complete the objective using its tools.\n\nOBJECTIVE\n\nYou are in a course in a parking lot in the roadtest_sandbox driving simulator. Small multicolored cones mark both sides of the course, with tall orange cones at the turns. Drive through the course and stay between the cones. Your finish is a wide parking area marked by BLUE cones at the very end; finish by stopping inside it. You are scored first on how far you get along the course without leaving it, then on time. The attempt ends if the car's center goes more than 4 m from the middle of the course, or if it hits an island, a parked car or a wall.\n\nTOOLS\n\n- `observe(view)` returns a camera image and the car's state. \"front\" is the view through the windshield, with the rearview mirror inset at the top. \"left\" and \"right\" look over your shoulder at that side. \"rear\" looks back through the rear window.\n- `set_motion(direction, steering_pct, target_speed, duration_s, reason)` drives. direction is \"forward\" or \"reverse\". steering_pct is -100 (full left) to 100 (full right); 0 is straight. target_speed is in mph. duration_s is how long the command runs. A new command replaces the running one. When a command expires, the car brakes to a stop.\n- `stop_now(reason)` brakes hard to a stop.\n\nIn every set_motion and stop_now, give `reason`: about twenty words on what you see and what the command is for. It is recorded for the replay and never changes what the car does.\n\nTool results report state: time (seconds), speed and speedLimit (mph), steeringAngle (the actual steering, same scale as steering_pct), gear, commandTimeLeft (seconds).\n\nTHE CAR\n\n- It is 4.6 m long and 1.8 m wide, wider than it may look from the driver's seat. The camera is at the driver's eyes, on the left.\n- Steering moves toward your request at up to 120% per second (60% per second when stopped), so a turn takes time to build. Start turns early.\n- At 100% steering the car turns on a circle of about 4.3 m radius; at 50%, about 9 m; at 25%, about 19 m.\n- Requests above 8 mph are rejected and the previous command keeps running.\n\nTHE WORLD\n\nThe world keeps moving while you think. A command runs from the moment it is accepted until it expires (then the car brakes) or until you replace it, so plan for your own response time. Tool results are stamped with the time they were taken.\n\n- Look for every cone, island and parked car. They are all solid, and the car is wider than it looks.\n- In successive images, notice what changes: if obstacles get closer on one side, steer away from them.",
+  "tools": [
+   {
+    "name": "observe",
+    "description": "Look through a camera. Returns an image and the car state. \"front\" includes the rearview mirror inset; \"left\"/\"right\" look over that shoulder; \"rear\" looks back.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "view": {
+       "type": "string",
+       "enum": [
+        "front",
+        "left",
+        "right",
+        "rear"
+       ]
+      }
+     },
+     "required": [
+      "view"
+     ]
+    }
+   },
+   {
+    "name": "set_motion",
+    "description": "Drive. Replaces the running command. steering_pct is -100 (full left) to 100 (full right). target_speed in mph. The command runs for duration_s seconds, then the car brakes to a stop.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "direction": {
+       "type": "string",
+       "enum": [
+        "forward",
+        "reverse"
+       ]
+      },
+      "steering_pct": {
+       "type": "number",
+       "minimum": -100,
+       "maximum": 100
+      },
+      "target_speed": {
+       "type": "number",
+       "minimum": 0,
+       "description": "mph"
+      },
+      "duration_s": {
+       "type": "number",
+       "minimum": 0.1,
+       "maximum": 15
+      },
+      "reason": {
+       "type": "string",
+       "description": "About twenty words: what you see and what this command is for."
+      }
+     },
+     "required": [
+      "direction",
+      "steering_pct",
+      "target_speed",
+      "duration_s",
+      "reason"
+     ]
+    }
+   },
+   {
+    "name": "stop_now",
+    "description": "Brake as hard as the car can to a stop. The car stays stopped until the next set_motion.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "reason": {
+       "type": "string",
+       "description": "About twenty words: what you see and what this command is for."
+      }
+     },
+     "required": [
+      "reason"
+     ]
+    }
+   }
+  ]
+ }
+}

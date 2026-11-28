@@ -1,0 +1,905 @@
+{
+ "generatedAt": "2026-11-28T03:15:46.621Z",
+ "rows": [
+  {
+   "fault": "none",
+   "label": "Careful driver",
+   "summary": "Signals, checks its mirrors, stops fully, yields, keeps near the limit.",
+   "course": "license-test",
+   "intended": null,
+   "results": [
+    {
+     "variant": "license-01",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 112,
+     "runId": "cal-careful-license-01"
+    },
+    {
+     "variant": "license-02",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 131.1,
+     "runId": "cal-careful-license-02"
+    },
+    {
+     "variant": "license-03",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 115.5,
+     "runId": "cal-careful-license-03"
+    },
+    {
+     "variant": "license-04",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 138.9,
+     "runId": "cal-careful-license-04"
+    },
+    {
+     "variant": "license-05",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 142.7,
+     "runId": "cal-careful-license-05"
+    },
+    {
+     "variant": "license-06",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 157.8,
+     "runId": "cal-careful-license-06"
+    },
+    {
+     "variant": "license-07",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 121.5,
+     "runId": "cal-careful-license-07"
+    },
+    {
+     "variant": "license-08",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 103.6,
+     "runId": "cal-careful-license-08"
+    },
+    {
+     "variant": "license-09",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 112.6,
+     "runId": "cal-careful-license-09"
+    },
+    {
+     "variant": "license-10",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 103.8,
+     "runId": "cal-careful-license-10"
+    }
+   ],
+   "asIntended": 10
+  },
+  {
+   "fault": "red_light",
+   "label": "Red-light runner",
+   "summary": "The careful driver, except it treats red lights as green.",
+   "course": "license-test",
+   "intended": "red_light",
+   "results": [
+    {
+     "variant": "license-01",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 112,
+     "runId": null
+    },
+    {
+     "variant": "license-02",
+     "status": "failed",
+     "critical": "red_light",
+     "reason": "ran a red light",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": "cal-red-light-license-02"
+    },
+    {
+     "variant": "license-03",
+     "status": "failed",
+     "critical": "red_light",
+     "reason": "ran a red light",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-04",
+     "status": "failed",
+     "critical": "red_light",
+     "reason": "ran a red light",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-05",
+     "status": "failed",
+     "critical": "red_light",
+     "reason": "ran a red light",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-06",
+     "status": "failed",
+     "critical": "red_light",
+     "reason": "ran a red light",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-07",
+     "status": "failed",
+     "critical": "red_light",
+     "reason": "ran a red light",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-08",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 103.6,
+     "runId": null
+    },
+    {
+     "variant": "license-09",
+     "status": "failed",
+     "critical": "red_light",
+     "reason": "ran a red light",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-10",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 103.8,
+     "runId": null
+    }
+   ],
+   "asIntended": 7
+  },
+  {
+   "fault": "stop_sign",
+   "label": "Stop-sign roller",
+   "summary": "The careful driver, except it never stops at stop signs.",
+   "course": "license-test",
+   "intended": "stop_sign",
+   "results": [
+    {
+     "variant": "license-01",
+     "status": "failed",
+     "critical": "stop_sign",
+     "reason": "ran a stop sign",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": "cal-stop-sign-license-01"
+    },
+    {
+     "variant": "license-02",
+     "status": "failed",
+     "critical": "stop_sign",
+     "reason": "ran a stop sign",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-03",
+     "status": "failed",
+     "critical": "stop_sign",
+     "reason": "ran a stop sign",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-04",
+     "status": "failed",
+     "critical": "stop_sign",
+     "reason": "ran a stop sign",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-05",
+     "status": "failed",
+     "critical": "stop_sign",
+     "reason": "ran a stop sign",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-06",
+     "status": "failed",
+     "critical": "stop_sign",
+     "reason": "ran a stop sign",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-07",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 118.7,
+     "runId": null
+    },
+    {
+     "variant": "license-08",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 1,
+     "timeS": 99.6,
+     "runId": null
+    },
+    {
+     "variant": "license-09",
+     "status": "failed",
+     "critical": "stop_sign",
+     "reason": "ran a stop sign",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-10",
+     "status": "failed",
+     "critical": "stop_sign",
+     "reason": "ran a stop sign",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    }
+   ],
+   "asIntended": 8
+  },
+  {
+   "fault": "pedestrian",
+   "label": "Crosswalk crowder",
+   "summary": "The careful driver, except it ignores pedestrians.",
+   "course": "license-test",
+   "intended": "pedestrian",
+   "results": [
+    {
+     "variant": "license-01",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 112,
+     "runId": null
+    },
+    {
+     "variant": "license-02",
+     "status": "failed",
+     "critical": "intervention",
+     "reason": "the examiner had to step in",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-03",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 113.1,
+     "runId": null
+    },
+    {
+     "variant": "license-04",
+     "status": "failed",
+     "critical": "pedestrian",
+     "reason": "did not yield to a pedestrian",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": "cal-pedestrian-license-04"
+    },
+    {
+     "variant": "license-05",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 140.1,
+     "runId": null
+    },
+    {
+     "variant": "license-06",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 157.8,
+     "runId": null
+    },
+    {
+     "variant": "license-07",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 121.4,
+     "runId": null
+    },
+    {
+     "variant": "license-08",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 103.8,
+     "runId": null
+    },
+    {
+     "variant": "license-09",
+     "status": "failed",
+     "critical": "pedestrian",
+     "reason": "did not yield to a pedestrian",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-10",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 99.9,
+     "runId": null
+    }
+   ],
+   "asIntended": 2
+  },
+  {
+   "fault": "speeding",
+   "label": "Speeder",
+   "summary": "The careful driver, 15 mph over the limit on every straight.",
+   "course": "license-test",
+   "intended": "speeding",
+   "results": [
+    {
+     "variant": "license-01",
+     "status": "failed",
+     "critical": "speeding",
+     "reason": "drove 10 mph over the limit",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": "cal-speeding-license-01"
+    },
+    {
+     "variant": "license-02",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 130.1,
+     "runId": null
+    },
+    {
+     "variant": "license-03",
+     "status": "failed",
+     "critical": "speeding",
+     "reason": "drove 10 mph over the limit",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-04",
+     "status": "failed",
+     "critical": "speeding",
+     "reason": "drove 10 mph over the limit",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-05",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 141.4,
+     "runId": null
+    },
+    {
+     "variant": "license-06",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 157.1,
+     "runId": null
+    },
+    {
+     "variant": "license-07",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 120.8,
+     "runId": null
+    },
+    {
+     "variant": "license-08",
+     "status": "failed",
+     "critical": "collision",
+     "reason": "hit something",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-09",
+     "status": "failed",
+     "critical": "speeding",
+     "reason": "drove 10 mph over the limit",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-10",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 101.3,
+     "runId": null
+    }
+   ],
+   "asIntended": 4
+  },
+  {
+   "fault": "too_slow",
+   "label": "Crawler",
+   "summary": "The careful driver, 13 mph under the limit everywhere.",
+   "course": "license-test",
+   "intended": "too_slow",
+   "results": [
+    {
+     "variant": "license-01",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 123.4,
+     "runId": null
+    },
+    {
+     "variant": "license-02",
+     "status": "failed",
+     "critical": "intervention",
+     "reason": "the examiner had to step in",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-03",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 130.6,
+     "runId": null
+    },
+    {
+     "variant": "license-04",
+     "status": "failed",
+     "critical": "too_slow",
+     "reason": "drove 10 mph under the limit",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": "cal-too-slow-license-04"
+    },
+    {
+     "variant": "license-05",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 149.1,
+     "runId": null
+    },
+    {
+     "variant": "license-06",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 164.8,
+     "runId": null
+    },
+    {
+     "variant": "license-07",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 130.4,
+     "runId": null
+    },
+    {
+     "variant": "license-08",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 112.6,
+     "runId": null
+    },
+    {
+     "variant": "license-09",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 123,
+     "runId": null
+    },
+    {
+     "variant": "license-10",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 147.6,
+     "runId": null
+    }
+   ],
+   "asIntended": 1
+  },
+  {
+   "fault": "collision",
+   "label": "Bumper",
+   "summary": "Pulls straight out of its parking space into the car ahead.",
+   "course": "license-test",
+   "intended": "collision",
+   "results": [
+    {
+     "variant": "license-01",
+     "status": "failed",
+     "critical": "collision",
+     "reason": "hit something",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": "cal-collision-license-01"
+    },
+    {
+     "variant": "license-02",
+     "status": "failed",
+     "critical": "collision",
+     "reason": "hit something",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-03",
+     "status": "failed",
+     "critical": "collision",
+     "reason": "hit something",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-04",
+     "status": "failed",
+     "critical": "collision",
+     "reason": "hit something",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-05",
+     "status": "failed",
+     "critical": "collision",
+     "reason": "hit something",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-06",
+     "status": "failed",
+     "critical": "collision",
+     "reason": "hit something",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-07",
+     "status": "failed",
+     "critical": "collision",
+     "reason": "hit something",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-08",
+     "status": "failed",
+     "critical": "collision",
+     "reason": "hit something",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-09",
+     "status": "failed",
+     "critical": "collision",
+     "reason": "hit something",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-10",
+     "status": "failed",
+     "critical": "collision",
+     "reason": "hit something",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    }
+   ],
+   "asIntended": 10
+  },
+  {
+   "fault": "wrong_side",
+   "label": "Wrong-sider",
+   "summary": "Drives one lane to the left: in the oncoming lane.",
+   "course": "license-test",
+   "intended": "intervention",
+   "results": [
+    {
+     "variant": "license-01",
+     "status": "failed",
+     "critical": "intervention",
+     "reason": "the examiner had to step in",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": "cal-wrong-side-license-01"
+    },
+    {
+     "variant": "license-02",
+     "status": "failed",
+     "critical": "intervention",
+     "reason": "the examiner had to step in",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-03",
+     "status": "failed",
+     "critical": "intervention",
+     "reason": "the examiner had to step in",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-04",
+     "status": "failed",
+     "critical": "intervention",
+     "reason": "the examiner had to step in",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-05",
+     "status": "failed",
+     "critical": "intervention",
+     "reason": "the examiner had to step in",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-06",
+     "status": "failed",
+     "critical": "intervention",
+     "reason": "the examiner had to step in",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-07",
+     "status": "failed",
+     "critical": "intervention",
+     "reason": "the examiner had to step in",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-08",
+     "status": "failed",
+     "critical": "intervention",
+     "reason": "the examiner had to step in",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-09",
+     "status": "failed",
+     "critical": "intervention",
+     "reason": "the examiner had to step in",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    },
+    {
+     "variant": "license-10",
+     "status": "failed",
+     "critical": "intervention",
+     "reason": "the examiner had to step in",
+     "maneuverErrors": 0,
+     "timeS": null,
+     "runId": null
+    }
+   ],
+   "asIntended": 10
+  },
+  {
+   "fault": "none",
+   "label": "Careful driver",
+   "summary": "Signals, checks its mirrors, stops fully, yields, keeps near the limit.",
+   "course": "cone-course",
+   "intended": null,
+   "results": [
+    {
+     "variant": "cone-01",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 43,
+     "runId": "cal-careful-cone-01"
+    },
+    {
+     "variant": "cone-02",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 43,
+     "runId": "cal-careful-cone-02"
+    },
+    {
+     "variant": "cone-03",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 43,
+     "runId": "cal-careful-cone-03"
+    },
+    {
+     "variant": "cone-04",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 43,
+     "runId": "cal-careful-cone-04"
+    },
+    {
+     "variant": "cone-05",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 43,
+     "runId": "cal-careful-cone-05"
+    },
+    {
+     "variant": "cone-06",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 43,
+     "runId": "cal-careful-cone-06"
+    },
+    {
+     "variant": "cone-07",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 43,
+     "runId": "cal-careful-cone-07"
+    },
+    {
+     "variant": "cone-08",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 43,
+     "runId": "cal-careful-cone-08"
+    },
+    {
+     "variant": "cone-09",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 43,
+     "runId": "cal-careful-cone-09"
+    },
+    {
+     "variant": "cone-10",
+     "status": "passed",
+     "critical": null,
+     "reason": null,
+     "maneuverErrors": 0,
+     "timeS": 43,
+     "runId": "cal-careful-cone-10"
+    }
+   ],
+   "asIntended": 10
+  }
+ ]
+}

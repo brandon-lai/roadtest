@@ -1,0 +1,220 @@
+{
+  "runlogVersion": 1,
+  "runId": "cal-careful-cone-06",
+  "product": "bench",
+  "course": "cone-course",
+  "variant": "cone-06",
+  "seed": 2106,
+  "mode": "paused",
+  "driver": {
+    "kind": "scripted",
+    "name": "reference-careful",
+    "label": "Careful driver"
+  },
+  "promptVersion": "cone-v1",
+  "engineVersion": "0.1.0",
+  "stepHz": 60,
+  "startedAt": "2026-11-28T03:15:46.277Z",
+  "endedAt": "2026-11-28T03:15:46.338Z",
+  "steps": 2582,
+  "hashes": [
+    [
+      0,
+      "a082c797ddf54183"
+    ],
+    [
+      60,
+      "3b81b5664a726264"
+    ],
+    [
+      120,
+      "cfe6ce0df27e0850"
+    ],
+    [
+      180,
+      "297e717a9af04936"
+    ],
+    [
+      240,
+      "3b352f5ea0aa5d28"
+    ],
+    [
+      300,
+      "bfe9197723a702fd"
+    ],
+    [
+      360,
+      "ece23f5a05a977ad"
+    ],
+    [
+      420,
+      "f7d57e8ce6216fa5"
+    ],
+    [
+      480,
+      "2e0a90285f972c5c"
+    ],
+    [
+      540,
+      "fcd5181bdc139cf6"
+    ],
+    [
+      600,
+      "d502281f89573734"
+    ],
+    [
+      660,
+      "5a6d050fa440403a"
+    ],
+    [
+      720,
+      "0ba0f1135f8ffbdb"
+    ],
+    [
+      780,
+      "827318280ad913ec"
+    ],
+    [
+      840,
+      "bf55a544a79de4e4"
+    ],
+    [
+      900,
+      "faf8c5dbaca08dfa"
+    ],
+    [
+      960,
+      "f8b3793f1de4d3b0"
+    ],
+    [
+      1020,
+      "2e58204a63276d7e"
+    ],
+    [
+      1080,
+      "f4fdf98ab3142ec1"
+    ],
+    [
+      1140,
+      "38c02ecf2dec0ed7"
+    ],
+    [
+      1200,
+      "be3d4d04fc148bbe"
+    ],
+    [
+      1260,
+      "deda5eb3df7afd78"
+    ],
+    [
+      1320,
+      "18d697ee76799189"
+    ],
+    [
+      1380,
+      "635f2e091c4ae7b8"
+    ],
+    [
+      1440,
+      "7201b9aae7fdf549"
+    ],
+    [
+      1500,
+      "2cf58743f2403d21"
+    ],
+    [
+      1560,
+      "6725546bde723af9"
+    ],
+    [
+      1620,
+      "09e65c451783f2a2"
+    ],
+    [
+      1680,
+      "62f8bfe88e2d1301"
+    ],
+    [
+      1740,
+      "ffa381bdeeda3f38"
+    ],
+    [
+      1800,
+      "cd635372311a822d"
+    ],
+    [
+      1860,
+      "e628c15c468a3701"
+    ],
+    [
+      1920,
+      "8df701bc7c55de7a"
+    ],
+    [
+      1980,
+      "d58b693e5866fbc3"
+    ],
+    [
+      2040,
+      "44febf2584973754"
+    ],
+    [
+      2100,
+      "5a9a07c209872e28"
+    ],
+    [
+      2160,
+      "ae69882e32516109"
+    ],
+    [
+      2220,
+      "c5b80dc6027c92b4"
+    ],
+    [
+      2280,
+      "37fc891478b7fab4"
+    ],
+    [
+      2340,
+      "7764558c3b380670"
+    ],
+    [
+      2400,
+      "8348cb9167c98d25"
+    ],
+    [
+      2460,
+      "ef95a9e7a6eb1d68"
+    ],
+    [
+      2520,
+      "c7c7adefc777f6be"
+    ],
+    [
+      2580,
+      "1d1755d535cbf13d"
+    ],
+    [
+      2582,
+      "9cdcc8eb1b543f75"
+    ]
+  ],
+  "frames": 0,
+  "cost": null,
+  "result": {
+    "status": "passed",
+    "reason": null,
+    "metrics": {
+      "passed": true,
+      "progress": 1,
+      "progressM": 127,
+      "coneHits": 0,
+      "collisions": 0,
+      "timeS": 43,
+      "simTimeS": 43,
+      "commands": 143,
+      "observes": 0
+    }
+  },
+  "notes": []
+}

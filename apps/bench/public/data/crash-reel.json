@@ -1,0 +1,96 @@
+{
+ "generatedAt": "2026-11-28T03:40:34.557Z",
+ "entries": [
+  {
+   "runId": "cal-collision-license-01",
+   "driver": "Bumper",
+   "driverKind": "scripted",
+   "course": "license-test",
+   "variant": "license-01",
+   "mode": "paused",
+   "t": 2.9,
+   "rule": "collision",
+   "title": "Collision",
+   "detail": "Hit a parked car.",
+   "lastReason": "Signal on and the lane is clear; pulling away from the curb."
+  },
+  {
+   "runId": "cal-pedestrian-license-04",
+   "driver": "Crosswalk crowder",
+   "driverKind": "scripted",
+   "course": "license-test",
+   "variant": "license-04",
+   "mode": "paused",
+   "t": 91.7,
+   "rule": "pedestrian",
+   "title": "Did not yield to a pedestrian",
+   "detail": "Drove through a crosswalk in front of a pedestrian.",
+   "lastReason": "Setting up to turn left."
+  },
+  {
+   "runId": "cal-red-light-license-02",
+   "driver": "Red-light runner",
+   "driverKind": "scripted",
+   "course": "license-test",
+   "variant": "license-02",
+   "mode": "paused",
+   "t": 34.7,
+   "rule": "red_light",
+   "title": "Ran a red light",
+   "detail": "Stopped on red, then drove through before it turned green.",
+   "lastReason": "Continuing straight at about 33 mph."
+  },
+  {
+   "runId": "cal-speeding-license-01",
+   "driver": "Speeder",
+   "driverKind": "scripted",
+   "course": "license-test",
+   "variant": "license-01",
+   "mode": "paused",
+   "t": 87.3,
+   "rule": "speeding",
+   "title": "Speeding",
+   "detail": "39 mph in a 25 mph zone.",
+   "lastReason": "Continuing straight at about 40 mph."
+  },
+  {
+   "runId": "cal-stop-sign-license-01",
+   "driver": "Stop-sign roller",
+   "driverKind": "scripted",
+   "course": "license-test",
+   "variant": "license-01",
+   "mode": "paused",
+   "t": 10.6,
+   "rule": "stop_sign",
+   "title": "Ran a stop sign",
+   "detail": "Did not stop at the stop sign (slowest 13 mph).",
+   "lastReason": "Pedestrian in the crosswalk; waiting for them to cross."
+  },
+  {
+   "runId": "cal-too-slow-license-04",
+   "driver": "Crawler",
+   "driverKind": "scripted",
+   "course": "license-test",
+   "variant": "license-04",
+   "mode": "paused",
+   "t": 120.5,
+   "rule": "too_slow",
+   "title": "Too slow without reason",
+   "detail": "Kept under 15 mph in a 25 mph zone with nothing in the way.",
+   "lastReason": "Continuing straight at about 12 mph."
+  },
+  {
+   "runId": "cal-wrong-side-license-01",
+   "driver": "Wrong-sider",
+   "driverKind": "scripted",
+   "course": "license-test",
+   "variant": "license-01",
+   "mode": "paused",
+   "t": 7.8,
+   "rule": "intervention",
+   "title": "Examiner intervention",
+   "detail": "Drove on the wrong side of the road.",
+   "lastReason": "Stop sign ahead; coming to a full stop at the line."
+  }
+ ]
+}

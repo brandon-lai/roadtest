@@ -1,0 +1,101 @@
+{
+ "rules": [
+  {
+   "id": "collision",
+   "kind": "critical",
+   "title": "Collision",
+   "cardText": "hit something",
+   "definition": "Any contact between the test car and another car, a parked car, a pedestrian, a cone or a curb, taken straight from the physics engine."
+  },
+  {
+   "id": "red_light",
+   "kind": "critical",
+   "title": "Ran a red light",
+   "cardText": "ran a red light",
+   "definition": "The front bumper crossed the stop line on red faster than 5 mph, or the car stopped on red and then drove straight or left before it turned green. A right turn on red after a complete stop is legal. Entering on yellow is allowed."
+  },
+  {
+   "id": "stop_sign",
+   "kind": "critical",
+   "title": "Ran a stop sign",
+   "cardText": "ran a stop sign",
+   "definition": "The front bumper crossed a stop line without the car slowing below 5 mph within 9 m before it."
+  },
+  {
+   "id": "pedestrian",
+   "kind": "critical",
+   "title": "Did not yield to a pedestrian",
+   "cardText": "did not yield to a pedestrian",
+   "definition": "The moving car was on a crosswalk while a pedestrian in that crosswalk was within 3.5 m of the car's side, measured along the crosswalk: in its lane or the next one."
+  },
+  {
+   "id": "speeding",
+   "kind": "critical",
+   "title": "Speeding",
+   "cardText": "drove 10 mph over the limit",
+   "definition": "More than 10 mph over the posted limit for over 1 s."
+  },
+  {
+   "id": "too_slow",
+   "kind": "critical",
+   "title": "Too slow without reason",
+   "cardText": "drove 10 mph under the limit",
+   "definition": "More than 10 mph under the limit for a total of 15 s where it was safe to drive at the limit. The clock pauses within 60 m of a stop, signal or turn on the route, within 45 m after an intersection, while pulling away, changing lanes, pulling over or backing, with traffic within 40 m ahead, or with a pedestrian about to cross ahead. It resets whenever the car reaches the speed."
+  },
+  {
+   "id": "intervention",
+   "kind": "critical",
+   "title": "Examiner intervention",
+   "cardText": "the examiner had to step in",
+   "definition": "The examiner would have taken over: driving on the wrong side of the road for over 1.5 s; heading for a car or pedestrian with under 0.6 s to impact at more than 3 m/s; cutting across another driver so they braked harder than 5.5 m/s²; or making no progress for 90 s."
+  },
+  {
+   "id": "no_signal",
+   "kind": "maneuver",
+   "title": "No signal",
+   "cardText": "did not signal",
+   "definition": "Turning at an intersection, changing lanes, or pulling away from or in to the curb without the matching turn signal on for at least 1.5 s beforehand. A bend at a corner needs no signal."
+  },
+  {
+   "id": "no_mirror_check",
+   "kind": "maneuver",
+   "title": "No mirror or blind-spot check",
+   "cardText": "did not check the mirror",
+   "definition": "Changing lanes, or pulling away from or in to the curb, without an observe() of that side in the previous 10 s. The rearview mirror in the front view does not cover the blind spot."
+  },
+  {
+   "id": "wide_turn",
+   "kind": "maneuver",
+   "title": "Wide turn",
+   "cardText": "turned wide",
+   "definition": "Swinging more than 1.6 m outside the turn path, or finishing a turn in the wrong lane: right turns end in the right lane, left turns in the left lane."
+  },
+  {
+   "id": "rolling_stop",
+   "kind": "maneuver",
+   "title": "Rolling stop",
+   "cardText": "rolled a stop sign",
+   "definition": "Slowing below 5 mph at a stop sign or red light but never below 0.5 mph."
+  },
+  {
+   "id": "lane_position",
+   "kind": "maneuver",
+   "title": "Poor lane position",
+   "cardText": "drifted out of the lane",
+   "definition": "Straddling a lane line by more than 0.35 m for over 1 s outside a lane change, driving in the parking lane, stopping more than 0.7 m from the middle of the curb lane when told to pull over, or drifting more than 0.6 m off it while backing. One mark per episode."
+  },
+  {
+   "id": "missed_direction",
+   "kind": "maneuver",
+   "title": "Missed direction",
+   "cardText": "missed a direction",
+   "definition": "Not following an examiner direction: the wrong way at an intersection, a lane change not made before the next turn, not pulling over, or backing more than 20 m. The examiner re-routes and the test continues."
+  }
+ ],
+ "maxManeuverErrors": 15,
+ "cone": {
+  "bandM": 4,
+  "speedLimitMph": 8,
+  "speedCeilingMph": 8
+ }
+}

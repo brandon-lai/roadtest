@@ -1,0 +1,186 @@
+{
+  "runlogVersion": 1,
+  "runId": "cal-red-light-license-02",
+  "product": "bench",
+  "course": "license-test",
+  "variant": "license-02",
+  "seed": 1102,
+  "mode": "paused",
+  "driver": {
+    "kind": "scripted",
+    "name": "reference-red-light",
+    "label": "Red-light runner"
+  },
+  "promptVersion": "license-v1",
+  "engineVersion": "0.1.0",
+  "stepHz": 60,
+  "startedAt": "2026-11-28T03:15:33.010Z",
+  "endedAt": "2026-11-28T03:15:33.105Z",
+  "steps": 2084,
+  "hashes": [
+    [
+      0,
+      "e8e4c2ff5cdd2d2b"
+    ],
+    [
+      60,
+      "72b97e45e47936d9"
+    ],
+    [
+      120,
+      "14c139c200ca8018"
+    ],
+    [
+      180,
+      "0cc6e50e97187aa1"
+    ],
+    [
+      240,
+      "4862bbe25acd1967"
+    ],
+    [
+      300,
+      "cb75c636c358b154"
+    ],
+    [
+      360,
+      "bc884ac7c58b0dc8"
+    ],
+    [
+      420,
+      "3e1c32dacf1db33c"
+    ],
+    [
+      480,
+      "1941a7c92cf3887e"
+    ],
+    [
+      540,
+      "5591706c29b31767"
+    ],
+    [
+      600,
+      "259b29c6de45884e"
+    ],
+    [
+      660,
+      "74ab34f3fbe48ca4"
+    ],
+    [
+      720,
+      "875f2a3a62f551ae"
+    ],
+    [
+      780,
+      "cba8db6c6d01da02"
+    ],
+    [
+      840,
+      "7dbbd8c22fbb7d0a"
+    ],
+    [
+      900,
+      "0065dbe487dbc694"
+    ],
+    [
+      960,
+      "03e9eb0c3e127327"
+    ],
+    [
+      1020,
+      "fc6e69e1a2338fa7"
+    ],
+    [
+      1080,
+      "c8df71a4609e49ac"
+    ],
+    [
+      1140,
+      "dc52952358911977"
+    ],
+    [
+      1200,
+      "479e5ebb272ef3c8"
+    ],
+    [
+      1260,
+      "232539bbe1be7f54"
+    ],
+    [
+      1320,
+      "07a65c6f433abc8b"
+    ],
+    [
+      1380,
+      "224e4e6130397085"
+    ],
+    [
+      1440,
+      "0acce644c3680d16"
+    ],
+    [
+      1500,
+      "9e12c339158056d7"
+    ],
+    [
+      1560,
+      "8ab82f3a08747d65"
+    ],
+    [
+      1620,
+      "b62b81ffbf005604"
+    ],
+    [
+      1680,
+      "74e733712e7bd86b"
+    ],
+    [
+      1740,
+      "2ccd3ed1172f6773"
+    ],
+    [
+      1800,
+      "b1a046bf03d47c30"
+    ],
+    [
+      1860,
+      "347c23300d9f1aa1"
+    ],
+    [
+      1920,
+      "37ba016ff81d943e"
+    ],
+    [
+      1980,
+      "9f250a55e51e460a"
+    ],
+    [
+      2040,
+      "72f53d8bb70e017e"
+    ],
+    [
+      2084,
+      "685bdba2810daa0f"
+    ]
+  ],
+  "frames": 0,
+  "cost": null,
+  "result": {
+    "status": "failed",
+    "reason": "ran a red light",
+    "metrics": {
+      "passed": false,
+      "critical": "red_light",
+      "maneuverErrors": 0,
+      "laneChanges": 1,
+      "mirrorChecks": 1,
+      "missedDirections": 0,
+      "collisions": 0,
+      "timeS": null,
+      "simTimeS": 34.7,
+      "commands": 123,
+      "observes": 1
+    }
+  },
+  "notes": []
+}
