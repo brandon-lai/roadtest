@@ -88,7 +88,7 @@ function runsLink(m: ModelRow, course: string, mode: string) {
 function ModelCells({ m }: { m: ModelRow }) {
   if (m.status === 'awaiting')
     return (
-      <TableCell colSpan={7} className="text-ink-muted">
+      <TableCell colSpan={8} className="text-ink-muted">
         Awaiting first run
       </TableCell>
     );
@@ -105,9 +105,10 @@ function ModelCells({ m }: { m: ModelRow }) {
       <TableCell className="figures">{m.license.paused?.avgErrors ?? '—'}</TableCell>
       <TableCell className="figures">{cone ? <Link to={runsLink(m, 'cone-course', 'paused')}>{`${percent(cone.meanProgress)}, ${Math.round(cone.completion * cone.attempts)} of ${cone.attempts} done`}</Link> : 'Not run'}</TableCell>
       <TableCell className="figures">{m.mirrorChecks.laneChanges ? `${m.mirrorChecks.checked} of ${m.mirrorChecks.laneChanges}` : '—'}</TableCell>
+      <TableCell className="figures">{seconds(m.thinkS)}</TableCell>
       <TableCell className="figures">
-        {seconds(m.thinkS)}
-        <span className="sr-only">, cost {usd(m.costUsd)}</span>
+        {usd(m.costUsd)}
+        {m.refusals ? <span className="block text-sm text-pen">{plural(m.refusals, 'refusal')}</span> : null}
       </TableCell>
     </>
   );
@@ -128,7 +129,7 @@ function LeaderboardSection() {
       }
     >
       <div className="overflow-hidden rounded-md border border-rule bg-raised">
-        <Table className="min-w-[56rem] text-[0.9375rem]">
+        <Table className="min-w-[62rem] text-[0.9375rem]">
           <TableHeader>
             <TableRow className="border-rule hover:bg-transparent">
               <TableHead className="sticky left-0 z-10 h-12 bg-raised px-4 font-normal text-ink-muted">Model</TableHead>
@@ -139,6 +140,7 @@ function LeaderboardSection() {
               <TableHead className="font-normal text-ink-muted">Cone course</TableHead>
               <TableHead className="font-normal text-ink-muted">Mirror checks</TableHead>
               <TableHead className="font-normal text-ink-muted">Think time</TableHead>
+              <TableHead className="font-normal text-ink-muted">Cost</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -156,7 +158,7 @@ function LeaderboardSection() {
       </div>
       <p className="measure mt-4 text-sm text-ink-muted">
         {slots.length ? `${slots.map((s) => (s.provider === 'openrouter' ? 'an open-weight model through OpenRouter' : s.label)).join(' and ').replace(/^./, (c) => c.toUpperCase())} join once their snapshots are pinned. ` : ''}
-        Latency gap is the paused pass rate minus the real-time pass rate. Think time is the median from a frame to the next command. No attempt has been rerun.
+        Latency gap is the paused pass rate minus the real-time pass rate. Think time is the median from a frame to the next command. Cost is tokens at the provider’s list price, and a refusal counts as a failed attempt. No attempt has been rerun.
       </p>
     </Section>
   );

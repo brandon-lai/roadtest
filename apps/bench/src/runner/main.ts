@@ -157,6 +157,8 @@ async function preview(variant: string, t: number): Promise<void> {
     fig.append(img, cap);
     out.append(fig);
   };
+  // For pixel checks from a probe: hide meshes, re-render the front view, compare.
+  (window as unknown as { dbg: unknown }).dbg = { scene, front: () => renderer.renderToPixels(scene.scene, scene.rig.front, RENDER.modelFrame.width, RENDER.modelFrame.height) };
   const only = q.get('only');
   const views: View[] = only === 'front' ? ['front'] : only ? [] : ['front', 'left', 'right', 'rear'];
   for (const v of views) {

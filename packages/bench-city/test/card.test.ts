@@ -1,6 +1,7 @@
 import { deflateSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import { CARD_H, CARD_W, type CardData, cardPng, drawCard, licenseNumber, shareImagePng } from '../src/card';
+import { hasGlyph, plainText } from '../src/card/font';
 
 const deflate = async (raw: Uint8Array) => new Uint8Array(deflateSync(raw));
 const base: CardData = { name: 'Careful driver', kind: 'calibration', number: licenseNumber('cal-careful-license-01'), date: '2026-11-28', mode: 'paused', passed: true, errors: 0, maxErrors: 15, reason: null };
@@ -37,6 +38,13 @@ describe('license card', () => {
     const fail = count(drawCard({ ...base, passed: false, reason: 'ran a red light' }).data);
     expect(pass).toBe(0);
     expect(fail).toBeGreaterThan(400);
+  });
+
+  it('can draw any reason a model writes, typographic punctuation included', () => {
+    const printable = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)).join('');
+    const text = plainText(`${printable} \u201cIt\u2019s clear\u201d \u2014 turning\u2026`);
+    const missing = [...new Set(text)].filter((c) => !hasGlyph(c, 'big'));
+    expect(missing).toEqual([]);
   });
 
   it('gives a run a stable license number', () => {

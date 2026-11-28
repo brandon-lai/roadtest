@@ -58,6 +58,16 @@ const BIG: Record<string, string[]> = {
   '=': ['....', '....', '####', '....', '####', '....', '....'],
   '&': ['.##..', '#..#.', '#.#..', '.#...', '#.#.#', '#..#.', '.##.#'],
   ' ': ['...', '...', '...', '...', '...', '...', '...'],
+  ';': ['..', '##', '##', '..', '##', '.#', '#.'],
+  '*': ['.....', '#.#.#', '.###.', '#####', '.###.', '#.#.#', '.....'],
+  '[': ['###', '#..', '#..', '#..', '#..', '#..', '###'],
+  ']': ['###', '..#', '..#', '..#', '..#', '..#', '###'],
+  '<': ['...#', '..#.', '.#..', '#...', '.#..', '..#.', '...#'],
+  '>': ['#...', '.#..', '..#.', '...#', '..#.', '.#..', '#...'],
+  '$': ['..#..', '.####', '#.#..', '.###.', '..#.#', '####.', '..#..'],
+  '@': ['.###.', '#...#', '#.###', '#.#.#', '#.###', '#....', '.####'],
+  '_': ['.....', '.....', '.....', '.....', '.....', '.....', '#####'],
+  '~': ['.....', '.....', '.#..#', '#.##.', '.....', '.....', '.....'],
 };
 
 const SMALL: Record<string, string[]> = {
@@ -108,9 +118,40 @@ const SMALL: Record<string, string[]> = {
   "'": ['#', '#', '.', '.', '.'],
   '#': ['#.#', '###', '#.#', '###', '#.#'],
   ' ': ['..', '..', '..', '..', '..'],
+  ';': ['.', '#', '.', '#', '#'],
+  '!': ['#', '#', '#', '.', '#'],
+  '?': ['##.', '..#', '.#.', '...', '.#.'],
+  '"': ['#.#', '#.#', '...', '...', '...'],
+  '+': ['...', '.#.', '###', '.#.', '...'],
+  '=': ['...', '###', '...', '###', '...'],
+  '&': ['.#.', '#.#', '.#.', '#.#', '.##'],
+  '_': ['...', '...', '...', '...', '###'],
+  '~': ['....', '.#.#', '#.#.', '....', '....'],
 };
 
 export type FontSize = 'big' | 'small';
+
+/** Typographic punctuation a model might write, as the bitmap fonts can draw it. */
+export function plainText(text: string): string {
+  return text
+    .replace(/[\u2018\u2019\u201a\u2032]/g, "'")
+    .replace(/[\u201c\u201d\u201e\u2033]/g, '"')
+    .replace(/[\u2012-\u2015\u2212]/g, '-')
+    .replace(/\u2026/g, '...')
+    .replace(/[\u00a0\u2009\u202f]/g, ' ')
+    .replace(/\u00b0/g, ' DEG')
+    .replace(/\u2192/g, '->')
+    .replace(/`/g, "'")
+    .replace(/[|\\]/g, '/')
+    .replace(/\{/g, '(')
+    .replace(/\}/g, ')')
+    .replace(/\^/g, '');
+}
+
+/** Whether a character has its own glyph (anything else draws as "?"). */
+export function hasGlyph(ch: string, size: FontSize): boolean {
+  return (size === 'big' ? BIG : SMALL)[ch.toUpperCase()] !== undefined;
+}
 
 function glyph(ch: string, size: FontSize): string[] {
   const table = size === 'big' ? BIG : SMALL;
@@ -119,14 +160,14 @@ function glyph(ch: string, size: FontSize): string[] {
 
 export function textWidth(text: string, size: FontSize, spacing = 1): number {
   let w = 0;
-  for (const ch of text) w += glyph(ch, size)[0]!.length + spacing;
+  for (const ch of plainText(text)) w += glyph(ch, size)[0]!.length + spacing;
   return Math.max(0, w - spacing);
 }
 
 /** Calls `plot(x, y)` for every lit pixel of `text` with its top-left at (x, y). */
 export function drawText(text: string, x: number, y: number, size: FontSize, plot: (x: number, y: number) => void, spacing = 1): number {
   let cx = x;
-  for (const ch of text) {
+  for (const ch of plainText(text)) {
     const g = glyph(ch, size);
     for (let row = 0; row < g.length; row++) {
       const line = g[row]!;
@@ -139,7 +180,7 @@ export function drawText(text: string, x: number, y: number, size: FontSize, plo
 
 /** Break text into lines no wider than `max` pixels. */
 export function wrap(text: string, max: number, size: FontSize): string[] {
-  const words = text.split(/\s+/).filter(Boolean);
+  const words = plainText(text).split(/\s+/).filter(Boolean);
   const lines: string[] = [];
   let line = '';
   for (const w of words) {

@@ -6,7 +6,8 @@ once in real time. Every run is scored by an automated examiner whose rules are
 published, replays in the browser from its command log, and ends in a pixel-art license
 card.
 
-- Site: https://roadtest.vercel.app
+- Site: https://roadtest-ten.vercel.app (`roadtest.vercel.app` is someone else's project)
+- Repository: https://github.com/brandon-lai/roadtest
 - Design direction: [DESIGN.md](DESIGN.md)
 - Decision log and answers to the PRD's open questions: [docs/decisions.md](docs/decisions.md)
 

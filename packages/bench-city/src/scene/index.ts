@@ -9,6 +9,7 @@ import { Rng } from '@roadtest/sim';
 import { TEST_CAR } from '@roadtest/vehicles';
 import { buildCarMesh, buildInteriorMesh, type CarKind, type CarLook, flat } from '@roadtest/vehicles/mesh';
 import * as THREE from 'three';
+import { TessellateModifier } from 'three/examples/jsm/modifiers/TessellateModifier.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { type City, type Dir, type Intersection, OPPOSITE, RIGHT_OF, signalState, startPoint, VEC } from '../city';
 import type { ConeCourse } from '../courses/cone';
@@ -100,11 +101,15 @@ export const EGO_LOOK: CarLook = {
   dashTop: C('dashTop'),
 };
 
+const TESSELLATE = new TessellateModifier(5, 8);
+
 /** Lay a polygon (sim coordinates) on the ground as a slab of the given height. */
 function slab(points: readonly Pt[], height: number, color: THREE.Color, holes: Pt[][] = [], base = 0): THREE.Mesh {
   const shape = new THREE.Shape(points.map(([x, y]) => new THREE.Vector2(x, y)));
   for (const h of holes) shape.holes.push(new THREE.Path(h.map(([x, y]) => new THREE.Vector2(x, y))));
-  const geo = new THREE.ExtrudeGeometry(shape, { depth: height, bevelEnabled: false });
+  // Small triangles only: SwiftShader (the batch renderer) loses depth precision on huge triangles
+  // clipped by the near plane, and a sidewalk sliver would draw through the car's own hood.
+  const geo = TESSELLATE.modify(new THREE.ExtrudeGeometry(shape, { depth: height, bevelEnabled: false }));
   const m = new THREE.Mesh(geo, flat(color));
   m.rotation.x = -PI / 2;
   m.position.y = base;
@@ -133,7 +138,7 @@ class Batch {
     const dy = b[1] - a[1];
     const L = Math.hypot(dx, dy);
     if (L < 1e-3) return;
-    const g = new THREE.PlaneGeometry(L, w);
+    const g = new THREE.PlaneGeometry(L, w, Math.max(1, Math.ceil(L / 4)), 1);
     g.rotateX(-PI / 2);
     g.rotateY(Math.atan2(dy, dx));
     g.translate((a[0] + b[0]) / 2, y, -(a[1] + b[1]) / 2);
@@ -183,7 +188,7 @@ export class BenchScene {
     s.add(sun);
     s.add(sun.target);
 
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400), flat(C('grass')));
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400, 60, 60), flat(C('grass')));
     ground.rotation.x = -PI / 2;
     // Well below the road: a 2.4 km plane a few centimetres under the asphalt wins the depth test at a distance.
     ground.position.y = -0.5;
@@ -367,7 +372,7 @@ export class BenchScene {
     const rng = new Rng(city.config.seed);
     const o = city.outer.rect;
     // Road surface over the whole town, then blocks of sidewalk on top.
-    const road = new THREE.Mesh(new THREE.PlaneGeometry(o.x1 - o.x0, o.y1 - o.y0), flat(C('asphalt')));
+    const road = new THREE.Mesh(new THREE.PlaneGeometry(o.x1 - o.x0, o.y1 - o.y0, Math.ceil((o.x1 - o.x0) / 5), Math.ceil((o.y1 - o.y0) / 5)), flat(C('asphalt')));
     road.rotation.x = -PI / 2;
     road.position.set((o.x0 + o.x1) / 2, 0, -(o.y0 + o.y1) / 2);
     g.add(road);
@@ -611,7 +616,7 @@ export class BenchScene {
   private buildLot(): void {
     const g = new THREE.Group();
     const lot = CONE_COURSE.lot;
-    const pad = new THREE.Mesh(new THREE.PlaneGeometry(lot.x1 - lot.x0, lot.y1 - lot.y0), flat(C('asphaltLight')));
+    const pad = new THREE.Mesh(new THREE.PlaneGeometry(lot.x1 - lot.x0, lot.y1 - lot.y0, Math.ceil((lot.x1 - lot.x0) / 5), Math.ceil((lot.y1 - lot.y0) / 5)), flat(C('asphaltLight')));
     pad.rotation.x = -PI / 2;
     pad.position.set((lot.x0 + lot.x1) / 2, 0, -(lot.y0 + lot.y1) / 2);
     g.add(pad);

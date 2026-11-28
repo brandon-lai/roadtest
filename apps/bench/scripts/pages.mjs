@@ -10,7 +10,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
-const site = (process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://roadtest.vercel.app')).replace(/\/$/, '');
+const site = (process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://roadtest-ten.vercel.app')).replace(/\/$/, '');
 const shell = await readFile(join(dist, 'index.html'), 'utf8');
 const runs = JSON.parse(await readFile(join(dist, 'data', 'runs.json'), 'utf8')).runs;
 
