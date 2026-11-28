@@ -1,0 +1,8 @@
+/.env
+/.env.*
+!/.env.example
+/node_modules
+/runs
+/clips
+/apps/bench/dist
+/apps/bench/node_modules

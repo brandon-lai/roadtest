@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <title>Road Test frame renderer</title>
+    <style>
+      body { margin: 0; background: #1b2028; color: #e8ece4; font: 13px/1.4 ui-monospace, monospace; }
+      .grid { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; padding: 12px; }
+      figure { margin: 0; }
+      img { image-rendering: pixelated; display: block; }
+    </style>
+  </head>
+  <body>
+    <!-- Used by tools/runner through Playwright: window.roadtest renders frames for sessions that run in Node. -->
+    <div id="out" class="grid"></div>
+    <script type="module" src="/src/runner/main.ts"></script>
+  </body>
+</html>
