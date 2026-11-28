@@ -81,7 +81,7 @@ export default function Runs() {
               <TableHead className="font-normal text-ink-muted">Route</TableHead>
               <TableHead className="font-normal text-ink-muted">Mode</TableHead>
               <TableHead className="font-normal text-ink-muted">Result</TableHead>
-              <TableHead className="text-right font-normal text-ink-muted">{course === 'license-test' ? 'Errors' : 'Progress'}</TableHead>
+              <TableHead className="text-right font-normal text-ink-muted">{course === 'license-test' ? 'Maneuver errors' : 'Progress'}</TableHead>
               <TableHead className="pr-4 text-right font-normal text-ink-muted">Time</TableHead>
             </TableRow>
           </TableHeader>
@@ -91,7 +91,7 @@ export default function Runs() {
               return (
                 <TableRow key={r.id} className="relative border-rule-soft">
                   <TableCell className="px-4 py-3">
-                    <Link to={`/runs/${r.id}`} className="font-extrabold text-ink no-underline after:absolute after:inset-0 hover:underline">
+                    <Link to={`/runs/${r.id}`} className="link font-extrabold after:absolute after:inset-0">
                       {r.driver.label}
                     </Link>
                     <span className="block text-sm text-ink-muted">{driverKindName(r.driver.kind)}</span>

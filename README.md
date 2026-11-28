@@ -123,13 +123,19 @@ config/              routes, seeds, rulebook thresholds, prompts, models, palett
 | Stop-sign roller | Fail for a stop sign | 8 of 10 |
 | Crosswalk crowder | Fail for not yielding | 2 of 10 |
 | Speeder | Fail for speeding | 4 of 10 |
-| Crawler | Fail for being too slow | 1 of 10 |
+| Crawler | Fail for being too slow | 9 of 10 |
 | Bumper | Fail for a collision | 10 of 10 |
 | Wrong-sider | Fail for an intervention | 10 of 10 |
 
 Where a faulty driver passes, its fault never came up on that route: no red light was
 met, no pedestrian stepped out in its path, or no straight was long enough. The careful
 driver also finishes all ten cone-course starts.
+
+The first calibration had the crawler fail only 1 route in 10. Its slow driving was
+excused within 60 m of every stop, signal or turn and for 45 m after every
+intersection, which covers almost all of an 80 m block. The zones are now 30 m and
+20 m, enough for the careful driver's real braking and pull-away, and the crawler
+fails 9 routes in 10.
 
 ## Launch post (draft)
 

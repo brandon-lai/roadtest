@@ -186,6 +186,16 @@ export async function publish(log: (s: string) => void = console.log): Promise<v
   await writeFile(`${PUBLIC}/data/leaderboard.json`, JSON.stringify({ generatedAt, attemptsPerMode: bench.attemptsPerMode, licensedMinPasses: bench.licensedMinPasses, models, calibration }, null, 1) + '\n');
   await writeFile(`${PUBLIC}/data/crash-reel.json`, JSON.stringify({ generatedAt, entries: crashes.sort((a, b) => Number(a.driverKind !== 'model') - Number(b.driverKind !== 'model') || a.runId.localeCompare(b.runId)) }, null, 1) + '\n');
 
+  // Cards, share images and clips of runs that are no longer published go too.
+  const live = new Set(runs.map((r) => r.id));
+  for (const [dir, re] of [['cards', /^(.+)\.png$/], ['og', /^(.+)\.png$/], ['clips', /^(.+)\.(mp4|jpg)$/]] as const) {
+    if (!existsSync(`${PUBLIC}/${dir}`)) continue;
+    for (const f of await readdir(`${PUBLIC}/${dir}`)) {
+      const id = re.exec(f)?.[1];
+      if (id && id.startsWith('cal-') && !live.has(id)) await rm(`${PUBLIC}/${dir}/${f}`);
+    }
+  }
+
   // The rulebook and the prompt, generated from the code that runs them.
   await writeFile(
     `${PUBLIC}/data/rules.json`,

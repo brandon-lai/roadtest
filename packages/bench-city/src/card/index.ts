@@ -252,7 +252,7 @@ export function drawCard(d: CardData): Bitmap {
   field('CLASS', 'C', col2, 50, 58);
   field('TEST DATE', d.date, fx, 69, 80);
   field('MODE', d.mode === 'realtime' ? 'REAL TIME' : d.mode.toUpperCase(), col2, 69, 58);
-  field('ERRORS', `${d.errors} OF ${d.maxErrors}`, fx, 88, 80);
+  field('MANEUVER ERRORS', `${d.errors} OF ${d.maxErrors}`, fx, 88, 80);
   const extra = d.extra ?? (d.record ? { label: 'PASSED', value: d.record } : null);
   if (extra) field(extra.label.toUpperCase(), extra.value.toUpperCase(), col2, 88, 58);
 

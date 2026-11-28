@@ -154,6 +154,18 @@ export const RULES: readonly Rule[] = [
 
 const RULE = new Map(RULES.map((r) => [r.id, r]));
 
+/**
+ * The words a failed test is remembered by, on the card and everywhere else. "Collision" and
+ * "intervention" cover several things, so those use what actually happened when it is short
+ * enough for a card: "hit a parked car", "drove on the wrong side of the road".
+ */
+function cardReason(rule: Rule, detail: string): string {
+  if (rule.id !== 'collision' && rule.id !== 'intervention') return rule.cardText;
+  const words = detail.replace(/\.$/, '');
+  if (words.length > 40 || /^The examiner/.test(words)) return rule.cardText;
+  return words[0]!.toLowerCase() + words.slice(1);
+}
+
 /** How the examiner says a reason aloud: "You ran a red light." */
 function spoken(reason: string | null): string {
   if (!reason) return 'You did not pass.';
@@ -343,7 +355,7 @@ export class LicenseExaminer {
     this.marks.push({ rule, kind: r.kind, t: w.t, step: w.step, x: w.ego.cx, y: w.ego.cy, detail });
     this.events.push({ t: w.t, step: w.step, kind: 'mark', text: detail, rule, critical: r.kind === 'critical' });
     if (rule === 'missed_direction') this.missedDirections++;
-    if (r.kind === 'critical') this.finish('failed', r.cardText);
+    if (r.kind === 'critical') this.finish('failed', cardReason(r, detail));
   }
 
   /** End the test. Also used by the session for limits outside the examiner's view. */

@@ -214,6 +214,20 @@
 }
 
 @layer utilities {
+  /* A link that looks like one: guide-sign green, underlined. Class-less links in prose get it too. */
+  .link,
+  main a:not([class]) {
+    color: var(--sign);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .link:hover,
+    main a:not([class]):hover {
+      text-decoration-thickness: 2px;
+    }
+  }
   .figures {
     font-family: var(--font-figures);
     font-variant-numeric: tabular-nums;

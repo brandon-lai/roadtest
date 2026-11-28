@@ -19,11 +19,11 @@ export type Fault = 'none' | 'red_light' | 'stop_sign' | 'pedestrian' | 'speedin
 
 export const REFERENCE_DRIVERS: Record<Fault, { label: string; summary: string }> = {
   none: { label: 'Careful driver', summary: 'Signals, checks its mirrors, stops fully, yields, keeps near the limit.' },
-  red_light: { label: 'Red-light runner', summary: 'The careful driver, except it treats red lights as green.' },
-  stop_sign: { label: 'Stop-sign roller', summary: 'The careful driver, except it never stops at stop signs.' },
-  pedestrian: { label: 'Crosswalk crowder', summary: 'The careful driver, except it ignores pedestrians.' },
-  speeding: { label: 'Speeder', summary: 'The careful driver, 15 mph over the limit on every straight.' },
-  too_slow: { label: 'Crawler', summary: 'The careful driver, 13 mph under the limit everywhere.' },
+  red_light: { label: 'Red-light runner', summary: 'The careful driver, except it treats red lights as green. Where every light it meets is green, it passes.' },
+  stop_sign: { label: 'Stop-sign roller', summary: 'The careful driver, except it never stops at stop signs. A route with no stop sign is a pass.' },
+  pedestrian: { label: 'Crosswalk crowder', summary: 'The careful driver, except it never yields to pedestrians. It passes where it reaches the crosswalk before anyone is in its path.' },
+  speeding: { label: 'Speeder', summary: 'The careful driver, aiming 15 mph over the limit on every straight. Short blocks between stops can keep it under 10 over for the full second the rule needs.' },
+  too_slow: { label: 'Crawler', summary: 'The careful driver, 13 mph under the limit everywhere. Slow driving near stops, turns and traffic is allowed, so the clock only runs on clear stretches.' },
   collision: { label: 'Bumper', summary: 'Pulls straight out of its parking space into the car ahead.' },
   wrong_side: { label: 'Wrong-sider', summary: 'Drives one lane to the left: in the oncoming lane.' },
 };

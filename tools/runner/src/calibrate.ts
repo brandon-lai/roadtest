@@ -4,7 +4,7 @@
  * must be failed for the error it was built to make. This is the evidence
  * that the examiner marks what its rulebook says, before any model drives.
  */
-import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import { BenchSession, type CalibrationRow, COURSE_VARIANTS, type CourseId, driveScripted, type Fault, LicenseExaminer, REFERENCE_DRIVERS } from '@roadtest/bench-city';
 import { writeRun } from '@roadtest/runlog/node';
 import { PUBLIC } from './paths';
@@ -34,6 +34,8 @@ export async function calibrate(log: (s: string) => void = console.log): Promise
   const rows: CalibrationRow[] = [];
   const outRuns = `${PUBLIC}/runs`;
   await mkdir(outRuns, { recursive: true });
+  // Calibration replaces all of its own runs, so a route that no longer shows a driver's error leaves nothing behind.
+  for (const id of await readdir(outRuns)) if (id.startsWith('cal-')) await rm(`${outRuns}/${id}`, { recursive: true, force: true });
   const jobs: Array<{ course: CourseId; faults: Fault[] }> = [
     { course: 'license-test', faults: Object.keys(REFERENCE_DRIVERS) as Fault[] },
     { course: 'cone-course', faults: ['none'] },

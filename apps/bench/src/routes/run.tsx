@@ -118,11 +118,9 @@ function Ready({ id, replay, summary }: { id: string; replay: Replay; summary: R
             <div className="mt-12">
               <h2 className="text-[1.3125rem] tracking-[-0.01em]">License card</h2>
               <LicenseCardImage src={summary.card} alt={`License card: ${r.status === 'passed' ? 'passed' : `failed, ${r.reason}`}`} className="mt-5" />
-              <p className="mt-4 text-sm text-ink-muted">
-                <a href={summary.card} download>
-                  Download the card
-                </a>
-              </p>
+              <a href={summary.card} download className={buttonVariants({ variant: 'outline', className: 'mt-5' })}>
+                Download the card image
+              </a>
             </div>
           ) : null}
         </div>
@@ -238,7 +236,7 @@ function Player({ replay, onTime, seekRef }: { replay: Replay; onTime: (t: numbe
   return (
     <div className="mt-8">
       <div ref={box}>
-        <div className="relative mx-auto w-fit overflow-hidden rounded-[10px] bg-interior-raised p-1 shadow-float">
+        <div className="relative w-fit overflow-hidden rounded-[10px] bg-interior-raised p-1 shadow-float">
           <canvas ref={chase} width={VW} height={VH} className="pixelated block rounded-md bg-interior" style={{ width: VW * k, height: VH * k }} role="img" aria-label="Chase camera: the test car from behind and above" />
           <figure className={cn('rounded-[5px] bg-interior p-0.5', stacked ? 'mt-1' : 'absolute top-3 right-3 shadow-quiet')}>
             {live ? (
@@ -258,7 +256,7 @@ function Player({ replay, onTime, seekRef }: { replay: Replay; onTime: (t: numbe
           </div>
         </div>
       </div>
-      <div className="mx-auto mt-4" style={{ maxWidth: VW * Math.max(1, k) + 8 }}>
+      <div className="mt-4" style={{ maxWidth: VW * Math.max(1, k) + 8 }}>
         <p className="min-h-[3.25rem] text-[1.1875rem] leading-[1.4]" aria-live="off">
           {caption && t - caption.t < 6 ? (
             <>
@@ -292,7 +290,7 @@ function Player({ replay, onTime, seekRef }: { replay: Replay; onTime: (t: numbe
             ))}
           </ToggleGroup>
         </div>
-        <p className="mt-3 text-sm text-ink-muted">Space plays and pauses, the arrow keys skip five seconds. Ticks on the timeline are examiner directions; red ticks are marks.</p>
+        <p className="mt-3 text-sm text-ink-muted">Space plays and pauses, and the arrow keys skip five seconds. Grey ticks on the timeline are the examiner’s directions, and red ticks are marks.</p>
       </div>
     </div>
   );
@@ -301,15 +299,15 @@ function Player({ replay, onTime, seekRef }: { replay: Replay; onTime: (t: numbe
 function Timeline({ replay, t, seek }: { replay: Replay; t: number; seek: (t: number) => void }) {
   const d = replay.duration || 1;
   return (
-    <div className="relative min-w-[12rem] flex-1 py-3">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-2" aria-hidden>
+    <div className="relative min-w-[12rem] flex-1 pt-4 pb-3">
+      <div className="pointer-events-none absolute inset-x-2.5 top-0 h-3" aria-hidden>
         {replay.directions.map((e, i) => (
-          <span key={`d${i}`} className="absolute top-0 h-2 w-px bg-ink-faint" style={{ left: `${(e.t / d) * 100}%` }} />
+          <span key={`d${i}`} className="absolute top-0 h-2.5 w-0.5 -translate-x-1/2 bg-ink-muted" style={{ left: `${(e.t / d) * 100}%` }} />
         ))}
         {replay.marks
           .filter((e) => e.kind === 'mark')
           .map((e, i) => (
-            <span key={`m${i}`} className={cn('absolute top-0 h-2 w-[3px] -translate-x-1/2 rounded-[1px]', e.critical ? 'bg-pen' : 'bg-pen/70')} style={{ left: `${(e.t / d) * 100}%` }} />
+            <span key={`m${i}`} className={cn('absolute -top-0.5 h-3.5 -translate-x-1/2 rounded-[1px] bg-pen', e.critical ? 'w-1' : 'w-[3px]')} style={{ left: `${(e.t / d) * 100}%` }} />
           ))}
       </div>
       <Slider value={[t]} min={0} max={d} step={0.1} onValueChange={(v: number | readonly number[]) => seek(Array.isArray(v) ? v[0]! : (v as number))} aria-label="Replay time" />
@@ -321,7 +319,7 @@ function Metric({ label, value, tone }: { label: string; value: React.ReactNode;
   return (
     <div className="border-t border-rule py-3">
       <dt className="text-sm text-ink-muted">{label}</dt>
-      <dd className={cn('figures mt-1 text-[1.0625rem]', tone === 'pen' && 'text-pen', tone === 'sign' && 'text-sign')}>{value}</dd>
+      <dd className={cn('mt-1 text-[1.0625rem] tabular-nums', tone === 'pen' && 'text-pen', tone === 'sign' && 'text-sign')}>{value}</dd>
     </div>
   );
 }
@@ -423,8 +421,8 @@ function Downloads({ id, replay }: { id: string; replay: Replay }) {
       <ul className="mt-3 space-y-1.5 text-[0.9375rem]">
         {files.map((f) => (
           <li key={f}>
-            <a href={`${base}/${f}`} download>
-              <code>{f}</code>
+            <a href={`${base}/${f}`} download className="link figures">
+              {f}
             </a>
           </li>
         ))}

@@ -39,8 +39,8 @@ export default function Drive() {
   }, []);
 
   return (
-    <main className="bg-interior text-interior-ink">
-      <div className="mx-auto max-w-[75rem] px-6 pt-10 pb-16 lg:px-10 lg:pt-12">
+    <main>
+      <div className="mx-auto max-w-[75rem] px-6 pt-12 lg:px-10 lg:pt-16">
         {phase === 'setup' ? (
           <Setup
             variant={variant}
@@ -88,10 +88,14 @@ function Setup(p: { variant: string; setVariant: (v: string) => void; delay: boo
     <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
       <div>
         <h1 className="text-[clamp(2.5rem,5.5vw,4rem)] leading-[1.03] tracking-[-0.03em]">Take the test yourself</h1>
-        <p className="measure mt-5 text-[1.1875rem] text-interior-ink-muted">
+        <p className="measure mt-5 text-[1.1875rem] text-ink-muted">
           The same town, routes, examiner and driver’s-seat view a model gets. Follow the examiner’s directions, signal and look over your shoulder before you change lanes, and you get a card at the end.
         </p>
-        {coarse ? <p className="mt-5 border-l-2 border-amber pl-4 text-interior-ink">The test needs a keyboard. On a phone, watch a replay instead.</p> : null}
+        {coarse ? (
+          <p className="mt-5 rounded-md border border-rule-strong bg-raised px-4 py-3">
+            The test needs a keyboard. On a phone, <Link to="/runs">watch a replay</Link> instead.
+          </p>
+        ) : null}
         <form
           className="mt-10 space-y-8"
           onSubmit={(e) => {
@@ -100,26 +104,26 @@ function Setup(p: { variant: string; setVariant: (v: string) => void; delay: boo
           }}
         >
           <fieldset>
-            <legend className="text-[0.9375rem] text-interior-ink-muted">Route</legend>
+            <legend className="font-extrabold">Route</legend>
             <ToggleGroup value={[p.variant]} onValueChange={(v: string[]) => v[0] && p.setVariant(v[0])} className="mt-3 flex flex-wrap gap-2" aria-label="Route">
               {VARIANTS.map((v, i) => (
                 <ToggleGroupItem
                   key={v}
                   value={v}
                   aria-label={routeName(v)}
-                  className="figures h-11 min-w-11 rounded-md border border-interior-line bg-interior-raised px-0 text-[0.9375rem] text-interior-ink hover:bg-interior-line hover:text-interior-ink data-[pressed]:border-sign-well data-[pressed]:bg-sign data-[pressed]:text-sign-ink"
+                  className="figures h-11 min-w-11 rounded-md border border-rule-strong bg-raised px-0 text-[0.9375rem] text-ink hover:bg-well hover:text-ink data-[pressed]:border-sign data-[pressed]:bg-sign data-[pressed]:text-sign-ink"
                 >
                   {i + 1}
                 </ToggleGroupItem>
               ))}
             </ToggleGroup>
           </fieldset>
-          <label className="flex max-w-[30rem] cursor-pointer items-start justify-between gap-6">
+          <label className="flex max-w-[30rem] cursor-pointer items-center gap-5 rounded-md border border-rule-strong bg-raised px-4 py-3.5">
+            <Switch checked={p.delay} onCheckedChange={p.setDelay} size="lg" />
             <span>
               <span className="block font-extrabold">5-second delay</span>
-              <span className="mt-1 block text-[0.9375rem] text-interior-ink-muted">Every input lands five seconds late, the way a slow model’s commands do.</span>
+              <span className="mt-0.5 block text-[0.9375rem] text-ink-muted">Every input lands five seconds late, the way a slow model’s commands do.</span>
             </span>
-            <Switch checked={p.delay} onCheckedChange={p.setDelay} className="mt-1 data-unchecked:bg-interior-line" />
           </label>
           <label className="block max-w-[30rem]">
             <span className="block font-extrabold">Name on your card</span>
@@ -130,7 +134,7 @@ function Setup(p: { variant: string; setVariant: (v: string) => void; delay: boo
               name="name"
               autoComplete="nickname"
               placeholder="You"
-              className="mt-2 h-11 w-full rounded-md border border-interior-line bg-interior-raised px-3 text-base text-interior-ink placeholder:text-interior-ink-muted"
+              className="mt-2 h-11 w-full rounded-md border border-rule-strong bg-raised px-3 text-base text-ink placeholder:text-ink-faint"
             />
           </label>
           <Button type="submit" size="lg">
@@ -171,21 +175,21 @@ function Keys() {
     [<Kbd key="s">S</Kbd>, 'Hold to look back'],
   ];
   return (
-    <section aria-labelledby="keys-title" className="self-start rounded-lg border border-interior-line p-6">
+    <section aria-labelledby="keys-title" className="self-start rounded-lg border border-rule bg-raised p-6">
       <h2 id="keys-title" className="text-[1.3125rem] tracking-[-0.01em]">
         Controls
       </h2>
       <dl className="mt-5 space-y-4">
         {rows.map(([k, d], i) => (
           <div key={i} className="grid grid-cols-[5.5rem_1fr] items-start gap-3">
-            <dt className="[&_kbd]:h-7 [&_kbd]:min-w-7 [&_kbd]:border [&_kbd]:border-interior-line [&_kbd]:bg-interior-raised [&_kbd]:text-sm [&_kbd]:text-interior-ink">{k}</dt>
-            <dd className="text-[0.9375rem] text-interior-ink-muted">{d}</dd>
+            <dt className="[&_kbd]:h-7 [&_kbd]:min-w-7 [&_kbd]:border [&_kbd]:border-rule-strong [&_kbd]:bg-paper [&_kbd]:text-sm [&_kbd]:text-ink">{k}</dt>
+            <dd className="text-[0.9375rem] text-ink-muted">{d}</dd>
           </div>
         ))}
       </dl>
-      <p className="mt-6 border-t border-interior-line pt-4 text-[0.9375rem] text-interior-ink-muted">
+      <p className="mt-6 border-t border-rule pt-4 text-[0.9375rem] text-ink-muted">
         A pass is no critical errors and at most {examiner.maxManeuverErrors} maneuver errors.{' '}
-        <Link to="/rules" className="text-interior-ink">
+        <Link to="/rules" className="link">
           The full rules
         </Link>
       </p>
@@ -214,7 +218,8 @@ function Windshield({ variant, delayS, label, onDone }: { variant: string; delay
         name: label,
         kind: 'human',
         number: licenseNumber(`${variant}-${bundle.meta.startedAt}`),
-        date: bundle.meta.startedAt.slice(0, 10),
+        // The visitor's own calendar date, not the UTC one in the run log.
+        date: new Date(bundle.meta.startedAt).toLocaleDateString('en-CA'),
         mode: 'realtime',
         passed: r.status === 'passed',
         errors: Number(r.metrics.maneuverErrors ?? 0),
@@ -283,7 +288,7 @@ function Windshield({ variant, delayS, label, onDone }: { variant: string; delay
   const looking: Record<View, string | null> = { front: null, left: 'Looking over your left shoulder', right: 'Looking over your right shoulder', rear: 'Looking back' };
 
   return (
-    <div>
+    <div className="-mx-6 bg-interior px-6 py-6 text-interior-ink sm:mx-0 sm:rounded-xl lg:px-8">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
         <h1 className="text-[1.3125rem] tracking-[-0.01em]">
           {routeName(variant)}
@@ -368,17 +373,17 @@ function Result({ f, onAgain }: { f: Finished; onAgain: () => void }) {
         <h1 ref={heading} tabIndex={-1} className="text-[clamp(2.25rem,4.5vw,3.25rem)] leading-[1.05] tracking-[-0.03em] outline-none">
           {passed ? 'You passed.' : `Failed: ${r.reason}.`}
         </h1>
-        <p className="measure mt-4 text-[1.1875rem] text-interior-ink-muted">
+        <p className="measure mt-4 text-[1.1875rem] text-ink-muted">
           {passed
             ? `${capitalise(plural(f.card.errors, 'maneuver error'))} on ${routeName(f.bundle.meta.variant).toLowerCase()}, and no critical errors.`
             : `The test ended at ${clock(Number(r.metrics.simTimeS ?? 0))} on ${routeName(f.bundle.meta.variant).toLowerCase()}. ${f.card.errors ? `${capitalise(plural(f.card.errors, 'maneuver error'))} had been marked before that.` : 'No maneuver errors had been marked before that.'}`}
         </p>
         {f.marks.length ? (
-          <ol className="mt-6 max-w-[36rem] divide-y divide-interior-line border-y border-interior-line">
+          <ol className="mt-6 max-w-[36rem] divide-y divide-rule border-y border-rule">
             {f.marks.map((m, i) => (
               <li key={i} className="grid grid-cols-[3.5rem_1fr] gap-3 py-2.5 text-[0.9375rem]">
-                <span className="figures text-interior-ink-muted">{clock(m.t)}</span>
-                <span className={m.critical ? 'font-extrabold text-pen-on-dark' : ''}>{m.text}</span>
+                <span className="figures text-ink-muted">{clock(m.t)}</span>
+                <span className={m.critical ? 'font-extrabold text-pen' : ''}>{m.text}</span>
               </li>
             ))}
           </ol>
@@ -398,17 +403,17 @@ function Result({ f, onAgain }: { f: Finished; onAgain: () => void }) {
           >
             {saving ? 'Drawing your card…' : 'Download your card'}
           </Button>
-          <Button variant="interior" size="lg" onClick={watch}>
+          <Button variant="outline" size="lg" onClick={watch}>
             Watch your replay
           </Button>
-          <Button variant="interior" size="lg" onClick={onAgain}>
+          <Button variant="outline" size="lg" onClick={onAgain}>
             Take another route
           </Button>
         </div>
-        <p className="mt-6 text-[0.9375rem] text-interior-ink-muted">
+        <p className="mt-6 text-[0.9375rem] text-ink-muted">
           <button
             type="button"
-            className="cursor-pointer text-interior-ink underline underline-offset-[0.2em]"
+            className="link cursor-pointer"
             onClick={() => download(new Blob([JSON.stringify({ meta: f.bundle.meta, commands: f.bundle.commands, events: f.bundle.events })], { type: 'application/json' }), `road-test-run-${f.bundle.meta.variant}.json`)}
           >
             Download the run log

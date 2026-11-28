@@ -84,9 +84,18 @@ in code.
   plus an `observe` of that side within the previous 10 s.** The rearview mirror doesn't
   cover the blind spot. A visitor's shoulder look (A or D) is logged exactly like a
   model's `observe`.
-- **"10 mph under without reason"** pauses its clock near stops, signals, turns,
-  intersections, traffic ahead, lane changes, pulling away and crossing pedestrians. It
-  needs 15 s in total and resets whenever the car reaches the limit.
+- **"10 mph under without reason"** pauses its clock within 30 m before a stop, signal
+  or turn, within 20 m after an intersection, with traffic within 40 m ahead, and while
+  changing lanes, pulling away or a pedestrian is crossing. It needs 15 s in total and
+  resets whenever the car reaches the limit.
+  - The first calibration used 60 m and 45 m, which excused almost every metre of an
+    80 m block. A scripted crawler 13 mph under the limit failed only 1 route in 10. At
+    30 m and 20 m it fails 9 in 10, and the careful driver, whose braking and
+    pull-away fit inside the shorter zones, still passes all ten with no marks.
+- **A failed test is named once.** "Collision" and "intervention" use what happened
+  when it fits on a card ("hit a parked car", "drove on the wrong side of the road").
+  Every other critical error uses its rule's card text. The same words appear on the
+  card, the replay, the runs index and in the examiner's last line.
 - **Intervention** covers driving on the wrong side for 1.5 s, a closing car or
   pedestrian with under 0.6 s to impact, cutting someone off so they brake harder than
   5.5 m/s², or 90 s without progress.
